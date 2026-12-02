@@ -24,21 +24,29 @@ export function Navbar() {
   }, [])
 
   useEffect(() => {
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el))
-    if (!sections.length) return
+    const updateActive = () => {
+      if (window.scrollY < 220) {
+        setActive('')
+        return
+      }
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80
+      if (nearBottom) {
+        setActive('#contact')
+        return
+      }
+      let current = ''
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 180) {
+          current = `#${id}`
+        }
+      }
+      setActive(current)
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setActive(`#${visible.target.id}`)
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.4] },
-    )
-
-    sections.forEach((s) => observer.observe(s))
-    return () => observer.disconnect()
+    updateActive()
+    window.addEventListener('scroll', updateActive, { passive: true })
+    return () => window.removeEventListener('scroll', updateActive)
   }, [])
 
   const links = [

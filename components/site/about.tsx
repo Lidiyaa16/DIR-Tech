@@ -34,7 +34,7 @@ export function About() {
             <p className="mt-4 leading-relaxed text-foreground/85">{a.mission}</p>
           </div>
 
-          <dl className="grid grid-cols-3 gap-4">
+          <dl className="grid grid-cols-1 gap-4">
             {a.stats.map((s) => (
               <div key={s.label} className="rounded-3xl border border-border bg-card p-5 text-center shadow-xs transition-colors hover:border-primary/30">
                 <dt className="sr-only">{s.label}</dt>

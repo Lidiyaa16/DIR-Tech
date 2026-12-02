@@ -8,7 +8,6 @@ import { Why } from '@/components/site/why'
 import { Process } from '@/components/site/process'
 import { About } from '@/components/site/about'
 import { Industries } from '@/components/site/industries'
-import { Testimonials } from '@/components/site/testimonials'
 import { Faq } from '@/components/site/faq'
 import { Contact } from '@/components/site/contact'
 import { Footer } from '@/components/site/footer'
@@ -27,7 +26,6 @@ export default function Page() {
           <Process />
           <About />
           <Industries />
-          <Testimonials />
           <Faq />
           <Contact />
         </main>

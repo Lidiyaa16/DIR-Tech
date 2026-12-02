@@ -25,20 +25,20 @@ function StepRow({ label, steps, variant }: { label: string; steps: Step[]; vari
                 className={cn(
                   'h-full rounded-3xl p-7 transition-all duration-300',
                   isViolet
-                    ? 'border border-primary/30 bg-gradient-to-br from-primary to-[#5629b8] text-primary-foreground shadow-lg shadow-primary/20'
+                    ? 'border border-primary/15 bg-gradient-to-br from-lavender to-card text-foreground shadow-sm'
                     : 'border border-border bg-card text-foreground shadow-sm hover:border-primary/30',
                 )}
               >
                 <span
                   className={cn(
                     'flex size-10 items-center justify-center rounded-full font-mono text-sm font-bold',
-                    isViolet ? 'bg-white/15 text-white ring-1 ring-white/25' : 'bg-lavender text-primary',
+                    'bg-primary/10 text-primary',
                   )}
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <p className="mt-5 font-display text-xl font-bold">{s.title}</p>
-                <p className={cn('mt-2 text-sm leading-relaxed', isViolet ? 'text-white/85' : 'text-muted-foreground')}>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {s.desc}
                 </p>
               </div>

@@ -37,19 +37,19 @@ const en = {
     secondary: 'Contact Us',
     trust: ['IT Consulting', 'Web Development', 'Software Development'],
     dashboard: {
-      title: 'Mela Business Pulse',
-      live: 'Live sync',
+      title: 'Mela ERP overview',
+      live: 'Connected',
       tabs: [
         {
           id: 'sales',
           label: 'Sales',
           kpis: [
-            { label: 'Revenue', value: '2.4M', unit: 'ETB' },
-            { label: 'Orders', value: '1,284', unit: '' },
-            { label: 'Growth', value: '+32%', unit: 'MoM' },
+            { label: 'Sales', value: 'Live', unit: 'tracking' },
+            { label: 'Orders', value: 'Unified', unit: '' },
+            { label: 'Reports', value: 'Auto', unit: '' },
           ],
           bars: [38, 52, 45, 68, 58, 80, 72, 92],
-          barValues: ['180K', '245K', '210K', '315K', '275K', '380K', '340K', '455K'],
+          barValues: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Now'],
         },
         {
           id: 'inventory',
@@ -112,7 +112,7 @@ const en = {
     melaTitle: 'Mela ERP',
     melaTagline: 'Your Business, in One System',
     melaDesc:
-      'A complete business management system made for Ethiopian businesses: retail shops, hotels, pharmacies, factories and more.',
+      'A complete business management system made for Ethiopian businesses. Manage sales, inventory, purchases, branches and staff across retail shops, hotels, guest houses, pharmacies, factories and more. It also includes a product catalogue for businesses that want to display inventory as sellable products.',
     highlights: [
       { value: '20+', label: 'Auto reports' },
       { value: 'Offline', label: 'POS resilient' },
@@ -123,8 +123,8 @@ const en = {
       'Sales and purchase control',
       'Low-stock alerts',
       'Multi-branch in one place',
-      'Works offline',
-      'Remote owner control',
+      'Online catalogue of your products',
+      'Flexible packages by users, locations and products',
     ],
     visit: 'Visit mela.et',
     demo: 'Book a demo',
@@ -158,7 +158,7 @@ const en = {
     delivery: [
       { title: 'Consult', desc: 'We learn your goals and recommend the right solution.' },
       { title: 'Build', desc: 'We design, develop and test with you every step.' },
-      { title: 'Support', desc: 'Training, maintenance and local support after launch.' },
+      { title: 'Support', desc: 'Training and local support for the Mela ERP system or custom solution we develop.' },
     ],
   },
   about: {
@@ -170,62 +170,35 @@ const en = {
     mission:
       'To connect businesses, automate everyday operations and help organizations across Ethiopia grow with confidence through practical, well-built technology.',
     stats: [
-      { value: '50+', label: 'Projects delivered' },
-      { value: '30+', label: 'Happy clients' },
       { value: '5+', label: 'Years of experience' },
     ],
   },
   industries: {
     eyebrow: 'Industries',
     title: 'Industries we serve',
-    items: ['Retail', 'Hospitality', 'Manufacturing', 'Healthcare & Pharmacy', 'Education', 'Startups'],
-  },
-  testimonials: {
-    eyebrow: 'Client impact',
-    title: 'Trusted by growing businesses',
-    items: [
-      {
-        quote: 'Mela ERP gave us full control of stock across our branches. Reports that took days now take seconds.',
-        name: 'Retail Business Owner',
-        role: 'Multi-branch Retail, Addis Ababa',
-        initials: 'RB',
-      },
-      {
-        quote: 'Dir Technologies built our website quickly and professionally. Customers now find us online every day.',
-        name: 'Hotel General Manager',
-        role: 'Hospitality Sector, Bole',
-        initials: 'HG',
-      },
-      {
-        quote: 'Their team understood our process and delivered software that fits exactly how we work.',
-        name: 'Operations Director',
-        role: 'Manufacturing Plant, Addis Ababa',
-        initials: 'OD',
-      },
-    ],
-    note: 'Representative client feedback across our core sectors. Full case studies coming soon.',
+    items: ['Retail', 'Hotels & Guest Houses', 'Hospitality', 'Manufacturing', 'Healthcare & Pharmacy', 'Education', 'Startups'],
   },
   faq: {
     eyebrow: 'FAQ',
     title: 'Frequently asked questions',
-    ctaPrompt: 'Have a specific question about your setup?',
+    ctaPrompt: 'Need help choosing a Mela ERP package?',
     ctaLink: 'Talk to our team',
     items: [
       {
-        q: 'What services does Dir Technologies offer?',
-        a: 'We offer IT consulting, web development and custom software development, including mobile apps and system integration. We also build and support Mela ERP.',
+        q: 'What can Mela ERP manage?',
+        a: 'Mela ERP brings sales, inventory, purchases, branches, staff and reporting into one system. Available modules can be selected based on the needs of each business.',
       },
       {
-        q: 'How long does a typical project take?',
-        a: 'A business website usually takes 2 to 4 weeks. Custom software depends on scope; we share a clear timeline after our first consultation.',
+        q: 'Can Mela ERP sell or display products online?',
+        a: 'Yes. Mela ERP includes a product catalogue for businesses that want to present their inventory as sellable products and make it available to customers.',
       },
       {
-        q: 'Do you work with small businesses?',
-        a: 'Yes. We work with shops, startups and large organizations alike, and shape every solution to fit your budget.',
+        q: 'How are Mela ERP packages priced?',
+        a: 'Packages vary according to the number of users, business locations and products carried. We recommend a package after understanding your current operation and growth plans.',
       },
       {
-        q: 'Do you provide training and support after launch?',
-        a: 'Yes. Every project includes training for your team and ongoing local support and maintenance.',
+        q: 'Can Mela ERP support multiple business locations?',
+        a: 'Yes. Mela ERP helps manage operations across business locations, with package options based on how many locations your business needs.',
       },
       {
         q: 'Can Mela ERP work without internet?',
@@ -303,16 +276,16 @@ const am: Dictionary = {
     secondary: 'ያግኙን',
     trust: ['የአይቲ ማማከር', 'የድረ-ገጽ ልማት', 'የሶፍትዌር ልማት'],
     dashboard: {
-      title: 'የሜላ ቢዝነስ እይታ',
-      live: 'ቀጥታ ማመሳሰል',
+      title: 'የሜላ ኢአርፒ አጠቃላይ እይታ',
+      live: 'ተገናኝቷል',
       tabs: [
         {
           id: 'sales',
           label: 'ሽያጭ',
           kpis: [
-            { label: 'ገቢ', value: '2.4M', unit: 'ብር' },
-            { label: 'ትዕዛዞች', value: '1,284', unit: '' },
-            { label: 'እድገት', value: '+32%', unit: 'ወርሃዊ' },
+            { label: 'ሽያጭ', value: 'ቀጥታ', unit: 'ክትትል' },
+            { label: 'ትዕዛዞች', value: 'አንድ', unit: 'እይታ' },
+            { label: 'ሪፖርቶች', value: 'ራስ-ሰር', unit: '' },
           ],
           bars: [38, 52, 45, 68, 58, 80, 72, 92],
           barValues: ['180K', '245K', '210K', '315K', '275K', '380K', '340K', '455K'],
@@ -378,7 +351,7 @@ const am: Dictionary = {
     melaTitle: 'ሜላ ኢአርፒ',
     melaTagline: 'ቢዝነስዎ ሁሉም በአንድ ሲስተም',
     melaDesc:
-      'ለኢትዮጵያ ንግዶች የተሰራ የተሟላ የቢዝነስ ማኔጅመንት ሲስተም፤ ለሱቆች፣ ሆቴሎች፣ ፋርማሲዎች፣ ፋብሪካዎች እና ሌሎችም።',
+      'ለኢትዮጵያ ንግዶች የተሰራ የተሟላ የቢዝነስ ማኔጅመንት ሲስተም። ሽያጭን፣ ክምችትን፣ ግዢን፣ ቅርንጫፎችን እና ሰራተኞችን በአንድ ስርዓት ያስተዳድራል። ለሱቆች፣ ሆቴሎች፣ እንግዶች ቤቶች፣ ፋርማሲዎች እና ሌሎችም ይሆናል። ንግዶች ክምችታቸውን እንደሚሸጡ ምርቶች ለማቅረብ የሚያገለግል የምርት ካታሎግም አለው።',
     highlights: [
       { value: '20+', label: 'ቀጥታ ሪፖርቶች' },
       { value: 'ኦፍላይን', label: 'ያለ ኢንተርኔት' },
@@ -389,8 +362,8 @@ const am: Dictionary = {
       'የሽያጭ እና የግዢ ቁጥጥር',
       'የዝቅተኛ ክምችት ማሳወቂያ',
       'ብዙ ቅርንጫፎች በአንድ ቦታ',
-      'ያለ ኢንተርኔት ይሰራል',
-      'ባለቤቱ ከየትም ሆኖ ይቆጣጠራል',
+      'የምርቶች ኦንላይን ካታሎግ',
+      'በተጠቃሚ፣ ቦታ እና ምርት መጠን የተለያዩ ጥቅሎች',
     ],
     visit: 'mela.et ይጎብኙ',
     demo: 'ማሳያ ይጠይቁ',
@@ -423,7 +396,7 @@ const am: Dictionary = {
     delivery: [
       { title: 'ማማከር', desc: 'ግቦችዎን ተረድተን ትክክለኛውን መፍትሄ እንጠቁማለን።' },
       { title: 'መገንባት', desc: 'በእያንዳንዱ ደረጃ ከእርስዎ ጋር ዲዛይን፣ ልማት እና ሙከራ እናደርጋለን።' },
-      { title: 'ድጋፍ', desc: 'ከተጀመረ በኋላ ስልጠና፣ ጥገና እና የአካባቢ ድጋፍ።' },
+      { title: 'ድጋፍ', desc: 'ለሜላ ኢአርፒ ወይም ለእኛ ለምንገነባው ብጁ መፍትሄ የሚሰጥ ስልጠና እና የአካባቢ ድጋፍ።' },
     ],
   },
   about: {
@@ -435,62 +408,35 @@ const am: Dictionary = {
     mission:
       'ቢዝነሶችን በማገናኘት፣ የዕለት ተዕለት ስራዎችን በራስ-ሰር በማድረግ እና ተግባራዊ፣ በጥራት የተገነባ ቴክኖሎጂ በማቅረብ በመላው ኢትዮጵያ ያሉ ድርጅቶች በልበ ሙሉነት እንዲያድጉ ማገዝ።',
     stats: [
-      { value: '50+', label: 'የተጠናቀቁ ፕሮጀክቶች' },
-      { value: '30+', label: 'ደስተኛ ደንበኞች' },
       { value: '5+', label: 'የዓመታት ልምድ' },
     ],
   },
   industries: {
     eyebrow: 'ዘርፎች',
     title: 'የምናገለግላቸው ዘርፎች',
-    items: ['ችርቻሮ', 'ሆቴል እና መስተንግዶ', 'ማምረቻ', 'ጤና እና ፋርማሲ', 'ትምህርት', 'ጀማሪ ኩባንያዎች'],
-  },
-  testimonials: {
-    eyebrow: 'የደንበኞች ውጤት',
-    title: 'በሚያድጉ ቢዝነሶች የታመነ',
-    items: [
-      {
-        quote: 'ሜላ ኢአርፒ በሁሉም ቅርንጫፎቻችን ያለውን ክምችት ሙሉ በሙሉ እንድንቆጣጠር አስችሎናል። ቀናት ይወስዱ የነበሩ ሪፖርቶች አሁን በሰከንዶች ይዘጋጃሉ።',
-        name: 'የችርቻሮ ንግድ ባለቤት',
-        role: 'ብዙ ቅርንጫፍ ችርቻሮ፣ አዲስ አበባ',
-        initials: 'ችባ',
-      },
-      {
-        quote: 'ዲር ቴክኖሎጂስ ድረ-ገጻችንን በፍጥነት እና በሙያዊ ብቃት ሰራልን። አሁን ደንበኞች በየቀኑ በኦንላይን ያገኙናል።',
-        name: 'የሆቴል ስራ አስኪያጅ',
-        role: 'መስተንግዶ ዘርፍ፣ ቦሌ',
-        initials: 'ሆስ',
-      },
-      {
-        quote: 'ቡድናቸው አሰራራችንን ተረድቶ ልክ እንደምንሰራው የሚስማማ ሶፍትዌር አቀረበልን።',
-        name: 'የኦፕሬሽንስ ዳይሬክተር',
-        role: 'የማምረቻ ፋብሪካ፣ አዲስ አበባ',
-        initials: 'ኦዳ',
-      },
-    ],
-    note: 'በዋና ዋና ዘርፎቻችን የተገኙ የናሙና ግብረመልሶች። ዝርዝር የደንበኛ ታሪኮች በቅርቡ ይቀርባሉ።',
+    items: ['ችርቻሮ', 'ሆቴሎች እና እንግዶች ቤቶች', 'ሆቴል እና መስተንግዶ', 'ማምረቻ', 'ጤና እና ፋርማሲ', 'ትምህርት', 'ጀማሪ ኩባንያዎች'],
   },
   faq: {
     eyebrow: 'ተደጋጋሚ ጥያቄዎች',
     title: 'በተደጋጋሚ የሚጠየቁ ጥያቄዎች',
-    ctaPrompt: 'ስለ ቢዝነስዎ አሰራር የተለየ ጥያቄ አለዎት?',
+    ctaPrompt: 'የሜላ ኢአርፒ ጥቅል ለመምረጥ እገዛ ይፈልጋሉ?',
     ctaLink: 'ቡድናችንን ያነጋግሩ',
     items: [
       {
-        q: 'ዲር ቴክኖሎጂስ ምን አገልግሎቶችን ይሰጣል?',
-        a: 'የአይቲ ማማከር፣ የድረ-ገጽ ልማት እና የሞባይል መተግበሪያዎችን እና የሲስተም ውህደትን ጨምሮ ብጁ የሶፍትዌር ልማት እንሰጣለን። ሜላ ኢአርፒንም እንገነባለን እንደግፋለን።',
+        q: 'ሜላ ኢአርፒ ምን ማስተዳደር ይችላል?',
+        a: 'ሜላ ኢአርፒ ሽያጭን፣ ክምችትን፣ ግዢን፣ ቅርንጫፎችን፣ ሰራተኞችን እና ሪፖርቶችን በአንድ ስርዓት ያገናኛል። ክፍሎች በእያንዳንዱ ቢዝነስ ፍላጎት መሰረት ይመረጣሉ።',
       },
       {
-        q: 'አንድ ፕሮጀክት በአብዛኛው ምን ያህል ጊዜ ይወስዳል?',
-        a: 'የቢዝነስ ድረ-ገጽ በአብዛኛው ከ2 እስከ 4 ሳምንታት ይወስዳል። ብጁ ሶፍትዌር እንደ ስፋቱ ይለያያል፤ ከመጀመሪያው ምክክር በኋላ ግልጽ የጊዜ ሰሌዳ እናቀርባለን።',
+        q: 'ሜላ ኢአርፒ ምርቶችን በኦንላይን ያሳያል?',
+        a: 'አዎ። ክምችታቸውን እንደሚሸጡ ምርቶች ለማቅረብና ለደንበኞች ለማድረስ የሚጠቀሙ ቢዝነሶች የምርት ካታሎግ አለው።',
       },
       {
-        q: 'ከትናንሽ ቢዝነሶች ጋር ትሰራላችሁ?',
-        a: 'አዎ። ከሱቆች፣ ጀማሪ ኩባንያዎች እና ትላልቅ ድርጅቶች ጋር እንሰራለን፤ እያንዳንዱን መፍትሄ ከበጀትዎ ጋር እናስማማለን።',
+        q: 'የሜላ ኢአርፒ ጥቅሎች እንዴት ይለያያሉ?',
+        a: 'ጥቅሎች በተጠቃሚዎች፣ በቢዝነስ ቦታዎች እና በተያዙ ምርቶች ብዛት ይለያያሉ። የአሁኑን አሠራር እና የወደፊት ዕቅድዎን ከመረዳት በኋላ ጥቅል እንመክራለን።',
       },
       {
-        q: 'ከተጀመረ በኋላ ስልጠና እና ድጋፍ ትሰጣላችሁ?',
-        a: 'አዎ። እያንዳንዱ ፕሮጀክት ለሰራተኞችዎ ስልጠና እና ቀጣይነት ያለው የአካባቢ ድጋፍ እና ጥገናን ያካትታል።',
+        q: 'ሜላ ኢአርፒ በብዙ የቢዝነስ ቦታዎች ላይ ይሰራል?',
+        a: 'አዎ። ሜላ ኢአርፒ በተለያዩ የቢዝነስ ቦታዎች ያሉ ስራዎችን ለማስተዳደር ያግዛል፤ ጥቅሎቹም በሚያስፈልጉዎት ቦታዎች ብዛት ይለያያሉ።',
       },
       {
         q: 'ሜላ ኢአርፒ ያለ ኢንተርኔት ይሰራል?',

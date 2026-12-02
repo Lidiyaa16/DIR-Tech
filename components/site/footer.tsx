@@ -40,14 +40,14 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0d081d] pb-24 pt-16 text-white md:pb-10">
+    <footer className="relative overflow-hidden border-t border-border/60 bg-lavender/60 pb-24 pt-16 text-foreground md:pb-10">
       <div className="absolute -left-24 -top-24 size-72 rounded-full bg-primary/20 blur-3xl" aria-hidden="true" />
-      <WebPattern className="-bottom-40 -right-40 size-[560px] text-white opacity-[0.05]" />
+      <WebPattern className="-bottom-40 -right-40 size-[560px] text-primary opacity-[0.04]" />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-2 md:px-6 lg:grid-cols-4">
         <div>
-          <Logo inverted />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">{t.footer.about}</p>
+          <Logo />
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">{t.footer.about}</p>
           <ul className="mt-6 flex gap-2.5">
             {socials.map(({ href, label, icon: Icon }) => (
               <li key={label}>
@@ -56,7 +56,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                  className="flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
                 >
                   <Icon className="size-4" aria-hidden="true" />
                 </a>
@@ -68,7 +68,7 @@ export function Footer() {
         <FooterList title={t.footer.quickLinks}>
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-sm text-white/70 transition-colors hover:text-gold">
+              <a href={l.href} className="text-sm text-muted-foreground transition-colors hover:text-primary">
                 {l.label}
               </a>
             </li>
@@ -78,7 +78,7 @@ export function Footer() {
         <FooterList title={t.footer.servicesTitle}>
           {t.services.items.map((s) => (
             <li key={s.title}>
-              <a href="#services" className="text-sm text-white/70 transition-colors hover:text-gold">
+              <a href="#services" className="text-sm text-muted-foreground transition-colors hover:text-primary">
                 {s.title}
               </a>
             </li>
@@ -88,7 +88,7 @@ export function Footer() {
               href={CONTACT.websiteHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-white/70 transition-colors hover:text-gold"
+              className="text-sm text-muted-foreground transition-colors hover:text-primary"
             >
               {t.products.melaTitle}
             </a>
@@ -96,30 +96,30 @@ export function Footer() {
         </FooterList>
 
         <FooterList title={t.footer.contactTitle}>
-          <li className="flex items-center gap-2.5 text-sm text-white/75">
-            <Phone className="size-4 shrink-0 text-gold" aria-hidden="true" />
-            <a href={CONTACT.phoneHref} className="transition-colors hover:text-white">
+          <li className="flex items-center gap-2.5 text-sm text-muted-foreground">
+            <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <a href={CONTACT.phoneHref} className="transition-colors hover:text-foreground">
               {CONTACT.phone}
             </a>
           </li>
-          <li className="flex items-center gap-2.5 text-sm text-white/75">
-            <Mail className="size-4 shrink-0 text-gold" aria-hidden="true" />
-            <a href={`mailto:${CONTACT.email}`} className="break-all transition-colors hover:text-white">
+          <li className="flex items-center gap-2.5 text-sm text-muted-foreground">
+            <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <a href={`mailto:${CONTACT.email}`} className="break-all transition-colors hover:text-foreground">
               {CONTACT.email}
             </a>
           </li>
-          <li className="flex items-center gap-2.5 text-sm text-white/75">
-            <MapPin className="size-4 shrink-0 text-gold" aria-hidden="true" />
+          <li className="flex items-center gap-2.5 text-sm text-muted-foreground">
+            <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
             {t.contact.details.locationValue}
           </li>
         </FooterList>
       </div>
 
-      <div className="relative mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-4 pt-6 sm:flex-row md:px-6">
-        <p className="text-center text-xs text-white/55 sm:text-left">{t.footer.rights}</p>
+      <div className="relative mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-border px-4 pt-6 sm:flex-row md:px-6">
+        <p className="text-center text-xs text-muted-foreground sm:text-left">{t.footer.rights}</p>
         <a
           href="#top"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-gold/50 hover:text-gold"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
         >
           {t.footer.backToTop}
           <ArrowUp className="size-3.5" aria-hidden="true" />
@@ -132,7 +132,7 @@ export function Footer() {
 function FooterList({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="font-display text-sm font-semibold tracking-wide text-white">{title}</h3>
+      <h3 className="font-display text-sm font-semibold tracking-wide text-foreground">{title}</h3>
       <ul className="mt-4 flex flex-col gap-3">{children}</ul>
     </div>
   )

@@ -58,64 +58,64 @@
   color-scheme: light;
   --background: #fcfbfe;
   --foreground: #120d26;
-  --surface: #f7f4ff;
+  --surface: #faf9fc;
   --card: #ffffff;
   --card-foreground: #120d26;
   --popover: #ffffff;
   --popover-foreground: #120d26;
   --primary: #6d3ed6;
   --primary-foreground: #ffffff;
-  --secondary: #ede6ff;
+  --secondary: #f1eef8;
   --secondary-foreground: #120d26;
-  --muted: #f4f0ff;
+  --muted: #f7f5fa;
   --muted-foreground: #544d6e;
-  --accent: #ede6ff;
+  --accent: #f1eef8;
   --accent-foreground: #120d26;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e6dff5;
-  --input: #dcd3f0;
+  --border: #e9e5f0;
+  --input: #ded8e9;
   --ring: #6d3ed6;
-  --lavender: #f3eeff;
+  --lavender: #f7f5fb;
   --gold: #c9a24b;
   --gold-soft: #fbf4e3;
   --chart-1: #6d3ed6;
   --chart-2: #c9a24b;
   --chart-3: #9d7af0;
   --chart-4: #120d26;
-  --chart-5: #ede6ff;
+  --chart-5: #f1eef8;
   --radius: 0.75rem;
-  --sidebar: #f4f0ff;
+  --sidebar: #f7f5fa;
   --sidebar-foreground: #120d26;
   --sidebar-primary: #6d3ed6;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ede6ff;
+  --sidebar-accent: #f1eef8;
   --sidebar-accent-foreground: #120d26;
-  --sidebar-border: #e6dff5;
+  --sidebar-border: #e9e5f0;
   --sidebar-ring: #6d3ed6;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #090714;
-  --foreground: #f5f3ff;
-  --surface: #100c20;
-  --card: #130f26;
+  --background: #17132a;
+  --foreground: #f8f7ff;
+  --surface: #1d1833;
+  --card: #211c38;
   --card-foreground: #f5f3ff;
-  --popover: #171230;
+  --popover: #272140;
   --popover-foreground: #f5f3ff;
-  --primary: #8b5cf6;
+  --primary: #9b75f4;
   --primary-foreground: #ffffff;
-  --secondary: #1e173a;
+  --secondary: #2d2548;
   --secondary-foreground: #f5f3ff;
-  --muted: #181230;
-  --muted-foreground: #aba2cc;
-  --accent: #221a42;
+  --muted: #26203f;
+  --muted-foreground: #c1bae0;
+  --accent: #332a54;
   --accent-foreground: #f5f3ff;
   --destructive: oklch(0.65 0.22 25);
-  --border: #272046;
-  --input: #2d2552;
-  --ring: #8b5cf6;
-  --lavender: #16112b;
+  --border: #3b3359;
+  --input: #433963;
+  --ring: #9b75f4;
+  --lavender: #292244;
   --gold: #e0b85c;
   --gold-soft: rgba(224, 184, 92, 0.12);
   --chart-1: #8b5cf6;
@@ -150,9 +150,9 @@
 
 .bg-hero-mesh {
   background-image:
-    radial-gradient(ellipse 70% 55% at 15% 10%, rgba(109, 62, 214, 0.14), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(201, 162, 75, 0.12), transparent 65%),
-    radial-gradient(ellipse 60% 50% at 65% 85%, rgba(139, 92, 246, 0.08), transparent 70%);
+    radial-gradient(ellipse 70% 55% at 15% 10%, rgba(109, 62, 214, 0.08), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 18%, rgba(201, 162, 75, 0.07), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 65% 85%, rgba(139, 92, 246, 0.05), transparent 70%);
 }
 
 .dark .bg-hero-mesh {
@@ -163,7 +163,7 @@
 }
 
 .bg-dot-grid {
-  background-image: radial-gradient(circle, rgba(109, 62, 214, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(109, 62, 214, 0.08) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 

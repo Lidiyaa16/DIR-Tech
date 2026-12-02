@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Check, Copy, Globe, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { Check, ChevronDown, Copy, Globe, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -10,7 +10,7 @@ import { Reveal, SectionHeading } from '@/components/reveal'
 import { CONTACT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
-const fieldClass = 'h-12 rounded-xl border-border bg-background px-4 text-base md:text-sm'
+const fieldClass = 'h-12 rounded-xl border-input bg-transparent px-4 text-base md:text-sm dark:bg-input/30'
 
 const CANONICAL_SERVICE_INDEX: Record<string, number> = {
   'IT Consulting': 0,
@@ -130,22 +130,31 @@ export function Contact() {
                   />
                 </Field>
                 <Field id="service" label={c.form.service}>
-                  <select
-                    id="service"
-                    name="service"
-                    value={selectedService}
-                    onChange={(e) => setSelectedService(e.target.value)}
-                    className="h-12 w-full rounded-xl border border-border bg-background px-4 text-base text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
-                  >
-                    <option value="" disabled>
-                      {c.form.servicePlaceholder}
-                    </option>
-                    {c.form.services.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
+                  <div className="relative">
+                    <select
+                      id="service"
+                      name="service"
+                      value={selectedService}
+                      onChange={(e) => setSelectedService(e.target.value)}
+                      className={cn(
+                        'h-12 w-full appearance-none rounded-xl border border-input bg-transparent py-1 pr-10 pl-4 text-base transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30',
+                        selectedService ? 'text-foreground' : 'text-muted-foreground',
+                      )}
+                    >
+                      <option value="" disabled className="bg-popover text-popover-foreground">
+                        {c.form.servicePlaceholder}
                       </option>
-                    ))}
-                  </select>
+                      {c.form.services.map((s) => (
+                        <option key={s} value={s} className="bg-popover text-popover-foreground">
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </Field>
                 <Field id="message" label={c.form.message} className="sm:col-span-2">
                   <Textarea
@@ -156,7 +165,7 @@ export function Contact() {
                     aria-invalid={errors.message || undefined}
                     onChange={() => errors.message && setErrors((prev) => ({ ...prev, message: false }))}
                     placeholder={c.form.messagePlaceholder}
-                    className="min-h-32 rounded-xl border-border bg-background px-4 py-3 text-base md:text-sm"
+                    className="min-h-32 rounded-xl border-input bg-transparent px-4 py-3 text-base md:text-sm dark:bg-input/30"
                   />
                 </Field>
               </div>

@@ -19,8 +19,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY)
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const initial: Theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light'
+    const initial: Theme = saved === 'dark' || saved === 'light' ? saved : 'light'
     setThemeState(initial)
     document.documentElement.classList.toggle('dark', initial === 'dark')
     document.documentElement.style.colorScheme = initial

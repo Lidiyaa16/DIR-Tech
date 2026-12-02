@@ -4,7 +4,7 @@ import { Factory, GraduationCap, Hotel, Pill, Rocket, Store } from 'lucide-react
 import { useLanguage } from '@/components/language-provider'
 import { Reveal, SectionHeading } from '@/components/reveal'
 
-const ICONS = [Store, Hotel, Factory, Pill, GraduationCap, Rocket]
+const ICONS = [Store, Hotel, Hotel, Factory, Pill, GraduationCap, Rocket]
 
 export function Industries() {
   const { t } = useLanguage()
