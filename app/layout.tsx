@@ -55,10 +55,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
+  colorScheme: 'light',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#6d3ed6' },
-    { media: '(prefers-color-scheme: dark)', color: '#090714' },
+    { media: '(prefers-color-scheme: dark)', color: '#6d3ed6' },
   ],
 }
 
@@ -66,7 +66,7 @@ const THEME_INIT_SCRIPT = `
 (function() {
   try {
     var saved = localStorage.getItem('dir-theme');
-    var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark = saved === 'dark';
     if (dark) {
       document.documentElement.classList.add('dark');
       document.documentElement.style.colorScheme = 'dark';

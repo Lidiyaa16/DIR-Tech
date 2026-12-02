@@ -18,13 +18,13 @@ export function Logo({ className, inverted = false }: { className?: string; inve
       <img
         src="/dir-technologies-logo-light.png"
         alt="Dir Technologies PLC"
-        className={cn('h-12 w-auto max-w-[220px] object-contain dark:hidden md:h-14', inverted && 'dark:hidden')}
+        className={cn('h-9 w-auto max-w-[150px] object-contain dark:hidden sm:h-11 sm:max-w-[190px] md:h-14 md:max-w-[220px]', inverted && 'dark:hidden')}
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/dir-technologies-logo-transparent.png"
         alt="Dir Technologies PLC"
-        className={cn('hidden h-12 w-auto max-w-[220px] object-contain dark:block md:h-14', inverted && 'dark:block')}
+        className={cn('hidden h-9 w-auto max-w-[150px] object-contain dark:block sm:h-11 sm:max-w-[190px] md:h-14 md:max-w-[220px]', inverted && 'dark:block')}
       />
       <span className="sr-only">Dir Technologies PLC</span>
     </span>

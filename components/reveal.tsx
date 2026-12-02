@@ -13,7 +13,7 @@ export function Reveal({
   delay?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(true)
 
   useEffect(() => {
     const el = ref.current
@@ -37,7 +37,7 @@ export function Reveal({
       style={{ transitionDelay: `${Math.min(delay, 160)}ms` }}
       className={cn(
         'transition-all duration-500 ease-out motion-reduce:transition-none',
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100',
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100',
         className,
       )}
     >

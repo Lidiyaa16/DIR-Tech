@@ -16,6 +16,19 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState<string>('')
 
+  const navigateToSection = (href: string) => {
+    setOpen(false)
+    const id = href.replace('#', '')
+    requestAnimationFrame(() => {
+      const section = id === 'top' ? document.body : document.getElementById(id)
+      if (id === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
+      section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
@@ -70,7 +83,10 @@ export function Navbar() {
         <a
           href="#top"
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
-          onClick={() => setOpen(false)}
+          onClick={(event) => {
+            event.preventDefault()
+            navigateToSection('#top')
+          }}
         >
           <Logo />
         </a>
@@ -82,6 +98,10 @@ export function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigateToSection(l.href)
+                  }}
                   className={cn(
                     'relative inline-flex items-center rounded-full px-4 py-1.5 text-sm font-medium transition-all',
                     isActive
@@ -125,7 +145,10 @@ export function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigateToSection(l.href)
+                  }}
                   className={cn(
                     'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
                     active === l.href ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-secondary',
@@ -138,7 +161,10 @@ export function Navbar() {
           </ul>
           <a
             href="#contact"
-            onClick={() => setOpen(false)}
+            onClick={(event) => {
+              event.preventDefault()
+              navigateToSection('#contact')
+            }}
             className="mt-4 flex h-12 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25"
           >
             {t.nav.cta}
