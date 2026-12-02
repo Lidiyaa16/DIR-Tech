@@ -1,0 +1,21 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191136" />
+      <stop offset="100%" stop-color="#090714" />
+    </linearGradient>
+    <linearGradient id="violet" x1="40" y1="36" x2="144" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#6D3ED6" />
+    </linearGradient>
+    <linearGradient id="gold" x1="40" y1="36" x2="144" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0B85C" />
+      <stop offset="100%" stop-color="#C9A24B" />
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#bg)" />
+  <path d="M44 36h42c33 0 58 24 58 54s-25 54-58 54H44a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6z" fill="url(#violet)" />
+  <path d="M44 36h42c33 0 58 24 58 54H90c0-15-10-25.5-25.5-25.5H38V42a6 6 0 0 1 6-6z" fill="url(#gold)" />
+  <path d="M62 64.5h13.5c14.1 0 25.5 11.4 25.5 25.5s-11.4 25.5-25.5 25.5H62v-51z" fill="url(#bg)" />
+  <circle cx="77" cy="90" r="6.5" fill="#E0B85C" />
+</svg>
