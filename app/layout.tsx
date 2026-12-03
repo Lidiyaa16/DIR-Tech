@@ -65,7 +65,7 @@ export const viewport: Viewport = {
 const THEME_INIT_SCRIPT = `
 (function() {
   try {
-    var saved = localStorage.getItem('dir-theme');
+    var saved = localStorage.getItem('dir-theme-v2');
     var dark = saved === 'dark';
     if (dark) {
       document.documentElement.classList.add('dark');
