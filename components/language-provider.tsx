@@ -1,28 +1,18 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { dictionaries, type Dictionary, type Locale } from '@/lib/i18n'
+import { createContext, useContext, useMemo } from 'react'
+import { getDictionary, type Dictionary } from '@/lib/i18n'
+import type { Locale } from '@/lib/site-config'
 
 type LanguageContextValue = {
   locale: Locale
   t: Dictionary
-  toggle: () => void
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocale] = useState<Locale>('en')
-  const t = dictionaries[locale]
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.title = t.meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
-  }, [locale, t])
-
-  const toggle = useCallback(() => setLocale((l) => (l === 'en' ? 'am' : 'en')), [])
-  const value = useMemo(() => ({ locale, t, toggle }), [locale, t, toggle])
+export function LanguageProvider({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  const value = useMemo(() => ({ locale, t: getDictionary(locale) }), [locale])
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }

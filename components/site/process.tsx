@@ -20,27 +20,20 @@ function StepRow({ label, steps, variant }: { label: string; steps: Step[]; vari
       <ol className="mt-7 grid gap-5 md:grid-cols-3">
         {steps.map((s, i) => (
           <li key={s.title} className="relative">
-            <Reveal delay={i * 100} className="h-full">
+            <Reveal delay={i * 80} className="h-full">
               <div
                 className={cn(
                   'h-full rounded-3xl p-7 transition-all duration-300',
                   isViolet
-                    ? 'border border-primary/15 bg-gradient-to-br from-lavender to-card text-foreground shadow-sm'
+                    ? 'border border-primary/15 bg-card text-foreground shadow-sm'
                     : 'border border-border bg-card text-foreground shadow-sm hover:border-primary/30',
                 )}
               >
-                <span
-                  className={cn(
-                    'flex size-10 items-center justify-center rounded-full font-mono text-sm font-bold',
-                    'bg-primary/10 text-primary',
-                  )}
-                >
+                <span className="flex size-10 items-center justify-center rounded-full bg-primary/10 font-display text-sm font-bold text-primary">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <p className="mt-5 font-display text-xl font-bold">{s.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {s.desc}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
               </div>
             </Reveal>
             {i < steps.length - 1 && (
@@ -62,7 +55,7 @@ export function Process() {
   const { t } = useLanguage()
 
   return (
-    <section id="process" className="scroll-mt-20 border-y border-border/60 bg-lavender/65 py-20 md:py-28">
+    <section id="process" className="scroll-mt-20 border-y border-border/60 bg-lavender/55 py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} />
         <div className="mt-14 flex flex-col gap-14">

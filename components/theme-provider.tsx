@@ -19,7 +19,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY)
-    const initial: Theme = saved === 'dark' ? 'dark' : 'light'
+    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+    const initial: Theme = saved === 'dark' || (!saved && prefersDark) ? 'dark' : 'light'
+    // Restore browser-only theme preference after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(initial)
     document.documentElement.classList.toggle('dark', initial === 'dark')
     document.documentElement.style.colorScheme = initial

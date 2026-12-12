@@ -1,15 +1,17 @@
 'use client'
 
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { useLanguage } from '@/components/language-provider'
 import { Reveal, SectionHeading } from '@/components/reveal'
+import { localePath } from '@/lib/site-config'
 
 export function Faq() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
 
   return (
-    <section className="border-y border-border/60 bg-lavender/65 py-20 md:py-28">
+    <section id="faq" className="scroll-mt-20 border-y border-border/60 bg-lavender/55 py-20 md:py-24">
       <div className="mx-auto max-w-3xl px-4 md:px-6">
         <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} />
         <Reveal className="mt-12">
@@ -32,10 +34,13 @@ export function Faq() {
 
           <p className="mt-8 text-center text-sm text-muted-foreground">
             {t.faq.ctaPrompt}{' '}
-            <a href="#contact" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+            <Link
+              href={localePath(locale, '/contact')}
+              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+            >
               {t.faq.ctaLink}
               <ArrowRight className="size-3.5" aria-hidden="true" />
-            </a>
+            </Link>
           </p>
         </Reveal>
       </div>
