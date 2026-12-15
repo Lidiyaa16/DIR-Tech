@@ -129,14 +129,14 @@ export function MelaErpPageView({ locale }: { locale: Locale }) {
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold-soft px-3.5 py-1 text-xs font-semibold text-gold-text">
-              {isAm ? 'የዲር ቴክኖሎጂስ ዋና ምርት · mela.et' : 'Flagship Product by Dir Technologies PLC · mela.et'}
+              {isAm ? 'የድር ቴክኖሎጂስ ዋና ምርት · mela.et' : 'Flagship Product by Dir Technologies PLC · mela.et'}
             </p>
             <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
-              {isAm ? 'ሜላ ኢአርፒ — የንግድ ሶፍትዌር ለኢትዮጵያ ድርጅቶች' : 'Mela ERP — Business Software for Ethiopian Organizations'}
+              {isAm ? 'መላ ኢአርፒ — የንግድ ሶፍትዌር ለኢትዮጵያ ድርጅቶች' : 'Mela ERP — Business Software for Ethiopian Organizations'}
             </h1>
             <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-muted-foreground md:text-lg">
               {isAm
-                ? 'ሜላ ኢአርፒ በዲር ቴክኖሎጂስ የተገነባ የንግድ ሶፍትዌር ነው። የአሁኑን ሞጁሎች፣ የሚደገፉ ሂደቶች እና የትግበራ ወሰን ከቡድኑ ጋር ይወያዩ።'
+                ? 'መላ ኢአርፒ በድር ቴክኖሎጂስ የተገነባ የንግድ ሶፍትዌር ነው። የአሁኑን ሞጁሎች፣ የሚደገፉ ሂደቶች እና የትግበራ ወሰን ከቡድኑ ጋር ይወያዩ።'
                 : 'Mela ERP is business software developed by Dir Technologies PLC. Ask the team about current modules, supported workflows, and implementation scope.'}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -173,7 +173,7 @@ export function MelaErpPageView({ locale }: { locale: Locale }) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-                {isAm ? 'የሜላ ኢአርፒ ዋና ክፍሎች (በተግባር እይታ)' : 'Interactive Mela ERP Module Tour'}
+                {isAm ? 'የመላ ኢአርፒ ዋና ክፍሎች (በተግባር እይታ)' : 'Interactive Mela ERP Module Tour'}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {isAm
@@ -230,7 +230,7 @@ export function MelaErpPageView({ locale }: { locale: Locale }) {
               </ul>
               <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/20 bg-lavender/65 p-5">
                 <p className="text-sm font-medium text-foreground">
-                  {isAm ? 'እውነተኛውን የሜላ ኢአርፒ ሲስተም በቀጥታ ማሳያ ማየት ይፈልጋሉ?' : 'Want to test Mela ERP with your own product list?'}
+                  {isAm ? 'እውነተኛውን የመላ ኢአርፒ ሲስተም በቀጥታ ማሳያ ማየት ይፈልጋሉ?' : 'Want to test Mela ERP with your own product list?'}
                 </p>
                 <Link
                   href={`${localePath(locale, '/contact')}?intent=sales&service=mela`}
@@ -269,7 +269,7 @@ export function MelaErpPageView({ locale }: { locale: Locale }) {
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-5xl px-4 md:px-6">
           <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-            {isAm ? 'ሜላ ኢአርፒ ከኤክሴል እና ከወረቀት ጋር ሲነጻጸር' : 'Mela ERP vs. Spreadsheets & Paper Notebooks'}
+            {isAm ? 'መላ ኢአርፒ ከኤክሴል እና ከወረቀት ጋር ሲነጻጸር' : 'Mela ERP vs. Spreadsheets & Paper Notebooks'}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {isAm

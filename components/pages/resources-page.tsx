@@ -25,7 +25,7 @@ export function ResourcesPageView({ locale }: { locale: Locale }) {
           </h1>
           <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-muted-foreground md:text-lg">
             {isAm
-              ? 'ስለ ኦፍላይን POS፣ የቫት እና ኤሌክትሮኒክ ደረሰኝ ዝግጁነት፣ የኢአርፒ ምርጫ እና የሜላ ኢአርፒ የምርት እድገት ያንብቡ።'
+              ? 'ስለ ኦፍላይን POS፣ የቫት እና ኤሌክትሮኒክ ደረሰኝ ዝግጁነት፣ የኢአርፒ ምርጫ እና የመላ ኢአርፒ የምርት እድገት ያንብቡ።'
               : 'Read operational guides on offline POS, VAT & e-receipt readiness, choosing an ERP, and track what is shipping next in Mela ERP.'}
           </p>
         </div>
@@ -97,7 +97,7 @@ export function ResourcesPageView({ locale }: { locale: Locale }) {
             {isAm ? 'የምርት ለውጦች እና እቅድ' : 'Product Changelog & Roadmap'}
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
-            {isAm ? 'በሜላ ኢአርፒ የተለቀቁ እና በመገንባት ላይ ያሉ' : 'What is live and what is coming next'}
+            {isAm ? 'በመላ ኢአርፒ የተለቀቁ እና በመገንባት ላይ ያሉ' : 'What is live and what is coming next'}
           </h2>
 
           <ol className="mt-8 space-y-4">
@@ -162,7 +162,7 @@ export function ResourceDetailPageView({ locale, slug }: { locale: Locale; slug:
 
         <div className="mt-12 rounded-3xl border border-primary/20 bg-lavender/65 p-7">
           <h2 className="font-display text-lg font-bold text-foreground">
-            {isAm ? 'ሜላ ኢአርፒን በተግባር ማየት ይፈልጋሉ?' : 'See how Mela ERP handles this in practice'}
+            {isAm ? 'መላ ኢአርፒን በተግባር ማየት ይፈልጋሉ?' : 'See how Mela ERP handles this in practice'}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {isAm

@@ -1,4 +1,11 @@
 /** @type {import('next').NextConfig} */
+const scriptSrc = [
+  "'self'",
+  "'unsafe-inline'",
+  process.env.NODE_ENV !== 'production' ? "'unsafe-eval'" : null,
+  'https://va.vercel-scripts.com',
+].filter(Boolean)
+
 const securityHeaders = [
   {
     key: 'X-Frame-Options',
@@ -37,13 +44,6 @@ const securityHeaders = [
     ].join('; '),
   },
 ]
-
-const scriptSrc = [
-  "'self'",
-  "'unsafe-inline'",
-  process.env.NODE_ENV !== 'production' ? "'unsafe-eval'" : null,
-  'https://va.vercel-scripts.com',
-].filter(Boolean)
 
 const nextConfig = {
   images: {

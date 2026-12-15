@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, CreditCard, PlusCircle } from 'lucide-react'
 import { PricingPreview } from '@/components/site/pricing-preview'
-import { COMPARISON_ROWS, PRICING_ADDONS } from '@/lib/pricing'
+import { PRICING_ADDONS } from '@/lib/pricing'
 import { localePath, type Locale } from '@/lib/site-config'
 
 export function PricingPageView({ locale }: { locale: Locale }) {
@@ -10,37 +10,6 @@ export function PricingPageView({ locale }: { locale: Locale }) {
   return (
     <div className="bg-background">
       <PricingPreview showFullPageLink={false} />
-
-      {/* Comparison Table */}
-      <section className="border-b border-border/60 bg-lavender/55 py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-            {isAm ? 'የጥቅሎች ዝርዝር ንጽጽር' : 'Plan Comparison'}
-          </h2>
-          <div className="mt-8 overflow-x-auto rounded-3xl border border-border bg-card shadow-sm">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-b border-border bg-lavender/75">
-                <tr>
-                  <th className="p-4 font-display font-bold text-foreground">{isAm ? 'ባህሪ' : 'Capability'}</th>
-                  <th className="p-4 font-display font-bold text-foreground">Starter</th>
-                  <th className="p-4 font-display font-bold text-primary">Business</th>
-                  <th className="p-4 font-display font-bold text-foreground">Enterprise</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/70">
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature.en}>
-                    <td className="p-4 font-medium text-foreground">{row.feature[locale]}</td>
-                    <td className="p-4 text-muted-foreground">{row.starter[locale]}</td>
-                    <td className="p-4 font-semibold text-foreground">{row.business[locale]}</td>
-                    <td className="p-4 text-muted-foreground">{row.enterprise[locale]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
 
       {/* Add-ons & Local Payment Methods */}
       <section className="py-16 md:py-20">

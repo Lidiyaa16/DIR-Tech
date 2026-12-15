@@ -16,13 +16,11 @@ The pricing tiers are illustrative starting points, not published offers. Prices
 
 ## Lead capture
 
-`POST /api/contact` validates and rate-limits inquiries. Configure at least one delivery channel for production:
+`POST /api/contact` validates and rate-limits inquiries, then sends them by email through Resend.
 
-- Resend: `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` (or a verified `NEXT_PUBLIC_CONTACT_EMAIL`)
-- A CRM or automation webhook: `CONTACT_WEBHOOK_URL`
-- Telegram notifications: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`
+Configure `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` (or a verified `NEXT_PUBLIC_CONTACT_EMAIL`) in `.env.local` or the hosting provider environment. Email subjects include the request category, such as `TRIAL REQUEST`, `SALES REQUEST`, `SUPPORT REQUEST`, `PARTNERS REQUEST`, or `SUBSCRIPTION REQUEST`.
 
-Self-hosted Node deployments and local development can also store leads in `.data/leads.jsonl`. This is not a persistent fallback on Vercel; a production deployment without a successful delivery channel returns an error instead of showing a success message. Configure and test a monitored destination before launch.
+Inquiries are not stored locally or displayed in an admin dashboard. If email delivery is unavailable, the form reports a server error instead of showing a success message.
 
 ## Configuration
 

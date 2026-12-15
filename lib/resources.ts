@@ -137,7 +137,7 @@ export const PRODUCT_CHANGELOG: ChangelogEntry[] = [
     status: 'released',
     title: {
       en: 'Mela ERP core',
-      am: 'የሜላ ኢአርፒ መሠረታዊ ስርዓት',
+      am: 'የመላ ኢአርፒ መሠረታዊ ስርዓት',
     },
     summary: {
       en: 'Contact the team to confirm which current modules and workflows are available for your requirements.',
@@ -195,7 +195,7 @@ export const HELP_CENTER_ARTICLES: HelpArticle[] = [
     category: { en: 'POS & Offline Sync', am: 'POS እና ኦፍላይን' },
     question: {
       en: 'How does Mela ERP handle sales when internet is down?',
-      am: 'ኢንተርኔት ሲቋረጥ ሜላ ኢአርፒ ሽያጮችን እንዴት ይይዛል?',
+      am: 'ኢንተርኔት ሲቋረጥ መላ ኢአርፒ ሽያጮችን እንዴት ይይዛል?',
     },
     answer: {
       en: 'Offline behavior can depend on the configured devices and workflows. Ask the team to demonstrate the exact sales, receipt, and synchronization steps for your setup.',
@@ -219,7 +219,7 @@ export const HELP_CENTER_ARTICLES: HelpArticle[] = [
     category: { en: 'Onboarding', am: 'አጀማመር (Onboarding)' },
     question: {
       en: 'Can we import our existing Excel product list into Mela ERP?',
-      am: 'አሁን ያለንን የኤክሴል የምርት ዝርዝር ወደ ሜላ ኢአርፒ ማስገባት እንችላለን?',
+      am: 'አሁን ያለንን የኤክሴል የምርት ዝርዝር ወደ መላ ኢአርፒ ማስገባት እንችላለን?',
     },
     answer: {
       en: 'Import options and onboarding assistance depend on the data format and agreed scope. Share a sample file with the team to confirm what can be migrated.',

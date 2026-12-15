@@ -16,7 +16,7 @@ export function NotFoundView({ locale }: { locale: Locale }) {
         </h1>
         <p className="mt-3 text-base text-muted-foreground">
           {isAm
-            ? 'የጠየቁት ገጽ ተቀይሯል ወይም የለም። ወደ መነሻ ገጽ ወይም ወደ ሜላ ኢአርፒ ይመለሱ።'
+            ? 'የጠየቁት ገጽ ተቀይሯል ወይም የለም። ወደ መነሻ ገጽ ወይም ወደ መላ ኢአርፒ ይመለሱ።'
             : 'The page you are looking for may have moved. Explore our home page, Mela ERP, or ETB pricing.'}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -31,7 +31,7 @@ export function NotFoundView({ locale }: { locale: Locale }) {
             href={localePath(locale, '/products/mela-erp')}
             className="inline-flex h-11 items-center rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground hover:border-primary/40"
           >
-            {isAm ? 'ሜላ ኢአርፒ' : 'Mela ERP'}
+            {isAm ? 'መላ ኢአርፒ' : 'Mela ERP'}
           </Link>
           <Link
             href={localePath(locale, '/pricing')}

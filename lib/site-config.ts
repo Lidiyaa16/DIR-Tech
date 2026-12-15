@@ -9,9 +9,9 @@ const mapCoords = process.env.NEXT_PUBLIC_OFFICE_MAP_COORDS?.trim().split(',').m
 
 export const CONTACT = {
   companyName: 'Dir Technologies PLC',
-  companyNameAm: 'ዲር ቴክኖሎጂስ ኃ.የተ.የግ.ማ',
+  companyNameAm: 'ድር ቴክኖሎጂስ ኃ.የተ.የግ.ማ',
   productName: 'Mela ERP',
-  productNameAm: 'ሜላ ኢአርፒ',
+  productNameAm: 'መላ ኢአርፒ',
   phone: rawPhone,
   phoneHref: `tel:${phoneDigits}`,
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || '',

@@ -22,14 +22,14 @@ export function CustomersPageView({ locale }: { locale: Locale }) {
                   {isAm ? 'የአጋርነት ፕሮግራም' : 'Partner & Reseller Program'}
                 </p>
                 <h2 className="font-display text-2xl font-bold text-foreground">
-                  {isAm ? 'ሜላ ኢአርፒን በመላው ኢትዮጵያ በጋራ እናሰራጭ' : 'Bring Mela ERP to businesses in your city'}
+                  {isAm ? 'መላ ኢአርፒን በመላው ኢትዮጵያ በጋራ እናሰራጭ' : 'Bring Mela ERP to businesses in your city'}
                 </h2>
               </div>
             </div>
 
             <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-muted-foreground md:text-base">
               {isAm
-                ? 'ለሱቆች፣ ለፋርማሲዎች እና ለሆቴሎች የአይቲ አገልግሎት የሚሰጡ አማካሪዎችና ሻጮች ከዲር ቴክኖሎጂስ ጋር በአጋርነት መስራት ይችላሉ። የሽያጭ ድጋፍ፣ ስልጠና እና የኮሚሽን ስርዓት እንሰጣለን።'
+                ? 'ለሱቆች፣ ለፋርማሲዎች እና ለሆቴሎች የአይቲ አገልግሎት የሚሰጡ አማካሪዎችና ሻጮች ከድር ቴክኖሎጂስ ጋር በአጋርነት መስራት ይችላሉ። የሽያጭ ድጋፍ፣ ስልጠና እና የኮሚሽን ስርዓት እንሰጣለን።'
                 : 'IT consultants, POS hardware vendors, and regional business advisors across Ethiopia can partner with Dir Technologies PLC to implement Mela ERP with training, technical backup, and recurring partner margins.'}
             </p>
 

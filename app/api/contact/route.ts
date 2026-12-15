@@ -1,5 +1,3 @@
-import { appendFile, mkdir } from 'node:fs/promises'
-import path from 'node:path'
 import { NextResponse } from 'next/server'
 import { validateContactPayload, type ContactPayload } from '@/lib/contact-validation'
 import { CONTACT } from '@/lib/site-config'
@@ -65,7 +63,7 @@ export async function POST(request: Request) {
   const deliveries: string[] = []
   const deliveryErrors: string[] = []
 
-  // 1) Resend transactional email API
+  // Resend transactional email API
   const resendKey = process.env.RESEND_API_KEY?.trim()
   if (resendKey) {
     const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim()
@@ -73,7 +71,7 @@ export async function POST(request: Request) {
     if (!fromEmail || !toEmail) {
       deliveryErrors.push('resend:sender_or_recipient_not_configured')
     } else try {
-      const subject = `[${lead.intent.toUpperCase()}] ${lead.name}${lead.service ? ` — ${lead.service}` : ''}`
+      const subject = `[${lead.intent.toUpperCase()} REQUEST] ${lead.name}${lead.service ? ` — ${lead.service}` : ''}`
       const textBody = [
         `Inquiry ID: ${lead.id}`,
         `Received: ${lead.receivedAt}`,
@@ -113,73 +111,6 @@ export async function POST(request: Request) {
       }
     } catch {
       deliveryErrors.push('resend:network')
-    }
-  }
-
-  // 2) Optional Webhook integration (CRM / n8n / Zapier / Slack)
-  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim()
-  if (webhookUrl) {
-    try {
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lead),
-      })
-      if (res.ok) {
-        deliveries.push('webhook')
-      } else {
-        deliveryErrors.push(`webhook:${res.status}`)
-      }
-    } catch {
-      deliveryErrors.push('webhook:network')
-    }
-  }
-
-  // 3) Optional Telegram sales/support alert
-  const tgToken = process.env.TELEGRAM_BOT_TOKEN?.trim()
-  const tgChatId = process.env.TELEGRAM_CHAT_ID?.trim()
-  if (tgToken && tgChatId) {
-    try {
-      const summary = [
-        `New ${lead.intent} inquiry (${lead.locale.toUpperCase()})`,
-        `Name: ${lead.name}`,
-        lead.company ? `Company: ${lead.company}` : null,
-        lead.phone ? `Phone: ${lead.phone}` : null,
-        lead.email ? `Email: ${lead.email}` : null,
-        lead.service ? `Service: ${lead.service}` : null,
-        lead.plan ? `Plan: ${lead.plan} (${lead.billing || 'monthly'})` : null,
-        `Message: ${lead.message}`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-
-      const res = await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: tgChatId,
-          text: summary,
-        }),
-      })
-      if (res.ok) {
-        deliveries.push('telegram')
-      } else {
-        deliveryErrors.push(`telegram:${res.status}`)
-      }
-    } catch {
-      deliveryErrors.push('telegram:network')
-    }
-  }
-
-  // 4) Local JSONL lead storage for Node/self-hosted deployments and local dev
-  if (!process.env.VERCEL) {
-    try {
-      const dataDir = path.join(process.cwd(), '.data')
-      await mkdir(dataDir, { recursive: true })
-      await appendFile(path.join(dataDir, 'leads.jsonl'), `${JSON.stringify(lead)}\n`, 'utf8')
-      deliveries.push('local_store')
-    } catch {
-      deliveryErrors.push('local_store:unwritable')
     }
   }
 

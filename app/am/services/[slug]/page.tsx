@@ -17,7 +17,7 @@ export async function generateMetadata({
   const service = getDictionary('am').services.items.find((item) => item.id === slug)
   if (!service) return {}
   return buildPageMetadata('am', 'services', `/services/${slug}`, {
-    title: `${service.title} | ዲር ቴክኖሎጂስ`,
+    title: `${service.title} | ድር ቴክኖሎጂስ`,
     description: service.desc,
   })
 }

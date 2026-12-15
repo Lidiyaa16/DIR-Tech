@@ -60,12 +60,6 @@ export function ServiceDetailPageView({ locale, serviceId }: { locale: Locale; s
               {isAm ? 'የፕሮጀክት ውይይት ይጠይቁ' : 'Discuss a project'}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-            <Link
-              href={localePath(locale, '/contact')}
-              className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-semibold text-foreground hover:border-primary/40"
-            >
-              {isAm ? 'ያግኙን' : 'Contact us'}
-            </Link>
           </div>
         </div>
       </section>
@@ -132,11 +126,11 @@ export function ServicesPageView({ locale }: { locale: Locale }) {
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-primary/20 bg-lavender/65 p-8">
             <div className="max-w-2xl">
               <h2 className="font-display text-xl font-bold text-foreground">
-                {isAm ? 'ሜላ ኢአርፒን ከብጁ ሶፍትዌር ጋር ማገናኘት ይፈልጋሉ?' : 'Extending Mela ERP with custom integrations?'}
+                {isAm ? 'መላ ኢአርፒን ከብጁ ሶፍትዌር ጋር ማገናኘት ይፈልጋሉ?' : 'Extending Mela ERP with custom integrations?'}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {isAm
-                  ? 'የምርት ቡድናችን ሜላ ኢአርፒን ከድርጅትዎ ነባር የሂሳብ ወይም የሽያጭ ሲስተሞች ጋር ሊያገናኝ ይችላል።'
+                  ? 'የምርት ቡድናችን መላ ኢአርፒን ከድርጅትዎ ነባር የሂሳብ ወይም የሽያጭ ሲስተሞች ጋር ሊያገናኝ ይችላል።'
                   : 'Our engineering team builds custom APIs, payment connectors, and company web portals integrated with Mela ERP.'}
               </p>
             </div>
@@ -144,7 +138,7 @@ export function ServicesPageView({ locale }: { locale: Locale }) {
               href={localePath(locale, '/products/mela-erp')}
               className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/30 bg-card px-6 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
             >
-              {isAm ? 'ሜላ ኢአርፒን ይመልከቱ' : 'Explore Mela ERP'}
+              {isAm ? 'መላ ኢአርፒን ይመልከቱ' : 'Explore Mela ERP'}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

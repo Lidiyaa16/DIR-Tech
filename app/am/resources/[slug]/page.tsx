@@ -17,7 +17,7 @@ export async function generateMetadata({
   const article = RESOURCE_ARTICLES.find((a) => a.slug === slug)
   if (!article) return {}
   return buildPageMetadata('am', 'resources', `/resources/${slug}`, {
-    title: `${article.title.am} | ዲር ቴክኖሎጂስ`,
+    title: `${article.title.am} | ድር ቴክኖሎጂስ`,
     description: article.excerpt.am,
   })
 }

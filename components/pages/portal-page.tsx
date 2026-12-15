@@ -31,7 +31,7 @@ export function PortalPageView({ locale }: { locale: Locale }) {
                 rel="noopener noreferrer"
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/90"
               >
-                {isAm ? 'ወደ ሜላ ኢአርፒ ይግቡ' : 'Launch Mela ERP App'}
+                {isAm ? 'ወደ መላ ኢአርፒ ይግቡ' : 'Launch Mela ERP App'}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             ) : (

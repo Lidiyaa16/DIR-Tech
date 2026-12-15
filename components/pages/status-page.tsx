@@ -7,7 +7,7 @@ export function StatusPageView({ locale }: { locale: Locale }) {
 
   const components = [
     {
-      name: isAm ? 'ሜላ ኢአርፒ የድር መተግበሪያ (Web App)' : 'Mela ERP Web Application',
+      name: isAm ? 'መላ ኢአርፒ የድር መተግበሪያ (Web App)' : 'Mela ERP Web Application',
       desc: isAm ? 'ዋና የዳሽቦርድ፣ የሪፖርት እና የአስተዳደር አገልግሎት' : 'Core dashboard, inventory ledger, and reporting engine',
     },
     {

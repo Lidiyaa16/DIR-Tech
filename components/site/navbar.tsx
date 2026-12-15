@@ -33,7 +33,6 @@ export function Navbar() {
 
   const portalHref = CONTACT.portalHref || localePath(locale, '/portal')
   const isExternalPortal = Boolean(CONTACT.portalHref)
-  const trialHref = `${localePath(locale, '/contact')}?intent=trial`
   const enSwitchHref = switchLocalePath(pathname, 'en')
   const amSwitchHref = switchLocalePath(pathname, 'am')
 
@@ -205,13 +204,6 @@ export function Navbar() {
               </Link>
             )}
 
-            <Link
-              href={trialHref}
-              onClick={() => trackEvent('cta_click', { location: 'navbar', target: 'trial' })}
-              className="hidden h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90 sm:inline-flex"
-            >
-              {t.nav.cta}
-            </Link>
 
             <button
               ref={menuBtnRef}
@@ -290,13 +282,6 @@ export function Navbar() {
                 </Link>
               )}
 
-              <Link
-                href={trialHref}
-                onClick={() => setOpen(false)}
-                className="flex h-12 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20"
-              >
-                {t.nav.cta}
-              </Link>
             </div>
           </div>
         )}

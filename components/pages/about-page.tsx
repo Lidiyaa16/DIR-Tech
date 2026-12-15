@@ -10,7 +10,7 @@ export function AboutPageView({ locale }: { locale: Locale }) {
     {
       role: isAm ? 'የምርት ምህንድስና እና POS' : 'Product Engineering & Offline POS',
       desc: isAm
-        ? 'የሜላ ኢአርፒን ዋና መድረክ፣ የኦፍላይን ማመሳሰልን እና የሪፖርት ሲስተሞችን ይገነባል።'
+        ? 'የመላ ኢአርፒን ዋና መድረክ፣ የኦፍላይን ማመሳሰልን እና የሪፖርት ሲስተሞችን ይገነባል።'
         : 'Builds and maintains Mela ERP core workflows, offline-sync engines, and automated reporting.',
     },
     {

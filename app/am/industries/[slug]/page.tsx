@@ -17,7 +17,7 @@ export async function generateMetadata({
   const industry = getDictionary('am').industries.items.find((item) => item.id === slug)
   if (!industry) return {}
   return buildPageMetadata('am', 'industries', `/industries/${slug}`, {
-    title: `${industry.name} | ዲር ቴክኖሎጂስ`,
+    title: `${industry.name} | ድር ቴክኖሎጂስ`,
     description: industry.summary,
   })
 }

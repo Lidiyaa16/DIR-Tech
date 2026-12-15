@@ -11,7 +11,7 @@ export function PrivacyPageView({ locale }: { locale: Locale }) {
           {isAm ? 'የግላዊነት ፖሊሲ' : 'Privacy Policy'}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold text-foreground md:text-4xl">
-          {isAm ? 'የዲር ቴክኖሎጂስ የግላዊነት ፖሊሲ' : 'Dir Technologies PLC — Privacy Policy'}
+          {isAm ? 'የድር ቴክኖሎጂስ የግላዊነት ፖሊሲ' : 'Dir Technologies PLC — Privacy Policy'}
         </h1>
         <p className="mt-2 text-xs text-muted-foreground">
           {isAm ? 'መጨረሻ የተሻሻለው፡ ታኅሣሥ 2026' : 'Last updated: December 2026'}
@@ -94,7 +94,7 @@ export function TermsPageView({ locale }: { locale: Locale }) {
           {isAm ? 'የአገልግሎት ውል፣ ደንበኝነት እና SLA' : 'Terms of Service, Subscription & SLA'}
         </p>
         <h1 className="mt-3 font-display text-3xl font-extrabold text-foreground md:text-4xl">
-          {isAm ? 'የዲር ቴክኖሎጂስ እና የሜላ ኢአርፒ ውል' : 'Dir Technologies PLC & Mela ERP Terms'}
+          {isAm ? 'የድር ቴክኖሎጂስ እና የመላ ኢአርፒ ውል' : 'Dir Technologies PLC & Mela ERP Terms'}
         </h1>
         <p className="mt-2 text-xs text-muted-foreground">
           {isAm ? 'መጨረሻ የተሻሻለው፡ ታኅሣሥ 2026' : 'Last updated: December 2026'}

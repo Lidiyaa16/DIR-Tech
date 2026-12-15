@@ -17,7 +17,7 @@ export function PricingPreview({ showFullPageLink = true }: { showFullPageLink?:
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading eyebrow={p.eyebrow} title={p.title} sub={p.sub} />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {PRICING_TIERS.map((tier, idx) => {
             const targetHref = `${localePath(locale, '/contact')}?intent=sales&service=mela&plan=${tier.id}#contact`
 
@@ -30,8 +30,8 @@ export function PricingPreview({ showFullPageLink = true }: { showFullPageLink?:
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tier.description[locale]}</p>
 
                     <div className="mt-6 border-y border-border/70 py-5">
-                      <p className="font-display text-2xl font-extrabold text-foreground">{p.customPrice}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">{p.quoteNote}</p>
+                      <p className="font-display text-2xl font-extrabold text-foreground">{tier.price[locale]}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{locale === 'am' ? 'አመታዊ ጥቅል' : 'Per year'}</p>
                     </div>
 
                     <ul className="mt-5 flex flex-wrap gap-2">

@@ -1,9 +1,10 @@
 import type { Locale } from './site-config'
 
 export type PricingTier = {
-  id: 'starter' | 'business' | 'enterprise'
+  id: 'starter' | 'basic' | 'standard' | 'business' | 'guesthouse' | 'manufacturing' | 'medical' | 'hotel-plus' | 'premium'
   name: Record<Locale, string>
   description: Record<Locale, string>
+  price: Record<Locale, string>
   limits: Record<Locale, string[]>
   features: Record<Locale, string[]>
   cta: Record<Locale, string>
@@ -12,100 +13,84 @@ export type PricingTier = {
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'starter',
-    name: {
-      en: 'Starter',
-      am: 'ስታርተር (Starter)',
-    },
-    description: {
-      en: 'A starting point for businesses discussing their Mela ERP requirements.',
-      am: 'የሜላ ኢአርፒ ፍላጎታቸውን ለሚወያዩ ንግዶች የመነሻ አማራጭ።',
-    },
-    limits: {
-      en: ['Locations', 'User accounts', 'Modules'],
-      am: ['ቅርንጫፎች', 'የተጠቃሚ መለያዎች', 'ሞጁሎች'],
-    },
-    features: {
-      en: [
-        'Offline-capable POS workflows',
-        'Sales & purchase tracking',
-        'Inventory alerts and expiry tracking',
-      ],
-      am: [
-        'ያለ ኢንተርኔት የሚቀጥሉ የPOS ሂደቶች',
-        'የሽያጭ እና የግዢ ቁጥጥር',
-        'የክምችት ማሳወቂያዎች እና የማብቂያ ቀን ክትትል',
-      ],
-    },
-    cta: {
-      en: 'Request a written quote',
-      am: 'የጽሑፍ የዋጋ ጥያቄ ያቅርቡ',
-    },
+    name: { en: 'Starter Yearly', am: 'ስታርተር ዓመታዊ' },
+    description: { en: 'For starting businesses.', am: 'ለሚጀምሩ ንግዶች።' },
+    price: { en: 'Br 20,000', am: 'ብር 20,000' },
+    limits: { en: ['1 location', '5 users', '200 products'], am: ['1 ቅርንጫፍ', '5 ተጠቃሚዎች', '200 ምርቶች'] },
+    features: { en: ['Unlimited invoices'], am: ['ያልተገደበ ደረሰኞች'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
+  },
+  {
+    id: 'basic',
+    name: { en: 'Basic Yearly', am: 'ቤዚክ ዓመታዊ' },
+    description: { en: 'For small businesses.', am: 'ለትናንሽ ንግዶች።' },
+    price: { en: 'Br 40,000', am: 'ብር 40,000' },
+    limits: { en: ['3 locations', '10 users', '500 products'], am: ['3 ቅርንጫፎች', '10 ተጠቃሚዎች', '500 ምርቶች'] },
+    features: { en: ['Unlimited invoices', 'Product catalogue'], am: ['ያልተገደበ ደረሰኞች', 'የምርት ካታሎግ'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
+  },
+  {
+    id: 'standard',
+    name: { en: 'Standard Yearly', am: 'ስታንዳርድ ዓመታዊ' },
+    description: { en: 'For medium businesses.', am: 'ለመካከለኛ ንግዶች።' },
+    price: { en: 'Br 60,000', am: 'ብር 60,000' },
+    limits: { en: ['7 locations', '20 users', '700 products'], am: ['7 ቅርንጫፎች', '20 ተጠቃሚዎች', '700 ምርቶች'] },
+    features: { en: ['Unlimited invoices', 'Product catalogue'], am: ['ያልተገደበ ደረሰኞች', 'የምርት ካታሎግ'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'business',
-    name: {
-      en: 'Business',
-      am: 'ቢዝነስ (Business)',
-    },
-    description: {
-      en: 'For organizations with broader operational and integration requirements.',
-      am: 'ሰፊ የስራ ሂደት እና የውህደት ፍላጎቶች ላሏቸው ድርጅቶች።',
-    },
-    limits: {
-      en: ['Locations', 'User accounts', 'Modules'],
-      am: ['ቅርንጫፎች', 'የተጠቃሚ መለያዎች', 'ሞጁሎች'],
-    },
-    features: {
-      en: [
-        'Everything in Starter',
-        'Multi-branch inventory workflows',
-        'Inter-branch stock transfers',
-        'Financial and operational reporting',
-        'User permissions and activity records',
-      ],
-      am: [
-        'በስታርተር ውስጥ ያሉት ሁሉም',
-        'የብዙ ቅርንጫፍ የክምችት ሂደቶች',
-        'በቅርንጫፎች መካከል የዕቃ ዝውውር',
-        'የፋይናንስ እና የስራ ሪፖርቶች',
-        'የተጠቃሚ ፈቃዶች እና የእንቅስቃሴ መዝገቦች',
-      ],
-    },
-    cta: {
-      en: 'Request a written quote',
-      am: 'የጽሑፍ የዋጋ ጥያቄ ያቅርቡ',
-    },
+    name: { en: 'Business Yearly', am: 'ቢዝነስ ዓመታዊ' },
+    description: { en: 'For large businesses.', am: 'ለትላልቅ ንግዶች።' },
+    price: { en: 'Br 100,000', am: 'ብር 100,000' },
+    limits: { en: ['15 locations', '50 users', 'Unlimited products'], am: ['15 ቅርንጫፎች', '50 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
+    features: { en: ['Unlimited invoices', 'CRM', 'Manufacturing', 'Product catalogue'], am: ['ያልተገደበ ደረሰኞች', 'CRM', 'ማምረት', 'የምርት ካታሎግ'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
-    id: 'enterprise',
-    name: {
-      en: 'Enterprise',
-      am: 'ኢንተርፕራይዝ (Enterprise)',
-    },
-    description: {
-      en: 'For multi-branch manufacturers, import/export groups, and organizations needing custom workflows.',
-      am: 'ብጁ አሰራር እና ውህደት ለሚፈልጉ አምራቾች፣ አስመጪ/ላኪዎች እና ትላልቅ ድርጅቶች።',
-    },
-    limits: {
-      en: ['Locations', 'User accounts', 'Integrations'],
-      am: ['ቅርንጫፎች', 'የተጠቃሚ መለያዎች', 'ውህደቶች'],
-    },
-    features: {
-      en: [
-        'Everything in Business',
-        'Custom workflow requirements',
-        'Integration requirements discussed by scope',
-      ],
-      am: [
-        'በቢዝነስ ውስጥ ያሉት ሁሉም',
-        'ብጁ የስራ ፍሰት ፍላጎቶች',
-        'የውህደት ፍላጎቶች በስራ ወሰን መሰረት ይወያያሉ',
-      ],
-    },
-    cta: {
-      en: 'Request custom quote',
-      am: 'ብጁ ዋጋ ይጠይቁ',
-    },
+    id: 'guesthouse',
+    name: { en: 'Guesthouse Only', am: 'ጋስትሃውስ ብቻ' },
+    description: { en: 'A focused package for guesthouses.', am: 'ለጋስትሃውሶች የተዘጋጀ ጥቅል።' },
+    price: { en: 'Br 25,000', am: 'ብር 25,000' },
+    limits: { en: ['1 location', '5 users', '100 products'], am: ['1 ቅርንጫፍ', '5 ተጠቃሚዎች', '100 ምርቶች'] },
+    features: { en: ['Unlimited invoices', 'HMS module'], am: ['ያልተገደበ ደረሰኞች', 'የHMS ሞጁል'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
+  },
+  {
+    id: 'manufacturing',
+    name: { en: 'Manufacturing', am: 'ማምረት' },
+    description: { en: 'Yearly package for manufacturing businesses.', am: 'ለአምራች ንግዶች ዓመታዊ ጥቅል።' },
+    price: { en: 'Br 75,000', am: 'ብር 75,000' },
+    limits: { en: ['2 locations', '20 users', 'Unlimited products'], am: ['2 ቅርንጫፎች', '20 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
+    features: { en: ['Unlimited invoices', 'CRM', 'Manufacturing'], am: ['ያልተገደበ ደረሰኞች', 'CRM', 'ማምረት'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
+  },
+  {
+    id: 'medical',
+    name: { en: 'Medical Yearly', am: 'የሕክምና ዓመታዊ' },
+    description: { en: 'For medical facilities and practices.', am: 'ለሕክምና ተቋማት እና ልምዶች።' },
+    price: { en: 'Br 50,000', am: 'ብር 50,000' },
+    limits: { en: ['2 locations', '20 users', 'Unlimited products'], am: ['2 ቅርንጫፎች', '20 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
+    features: { en: ['Unlimited invoices'], am: ['ያልተገደበ ደረሰኞች'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
+  },
+  {
+    id: 'hotel-plus',
+    name: { en: 'Hotel Plus', am: 'ሆቴል ፕላስ' },
+    description: { en: 'For standard hotel operations.', am: 'ለመደበኛ ሆቴል ስራዎች።' },
+    price: { en: 'Br 100,000', am: 'ብር 100,000' },
+    limits: { en: ['10 locations', '50 users', 'Unlimited products'], am: ['10 ቅርንጫፎች', '50 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
+    features: { en: ['Unlimited invoices', 'CRM', 'HMS'], am: ['ያልተገደበ ደረሰኞች', 'CRM', 'HMS'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
+  },
+  {
+    id: 'premium',
+    name: { en: 'Premium Yearly', am: 'ፕሪሚየም ዓመታዊ' },
+    description: { en: 'For large multi-business organizations.', am: 'ለትላልቅ የብዙ ንግድ ድርጅቶች።' },
+    price: { en: 'Br 200,000', am: 'ብር 200,000' },
+    limits: { en: ['Unlimited locations', 'Unlimited users', 'Unlimited products'], am: ['ያልተገደቡ ቅርንጫፎች', 'ያልተገደቡ ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
+    features: { en: ['Unlimited invoices', 'CRM'], am: ['ያልተገደበ ደረሰኞች', 'CRM'] },
+    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
 ]
 
@@ -138,47 +123,16 @@ export const PRICING_ADDONS: PricingAddon[] = [
   },
 ]
 
-export const COMPARISON_ROWS: {
+export type ComparisonRow = {
   feature: Record<Locale, string>
   starter: Record<Locale, string>
+  basic: Record<Locale, string>
+  standard: Record<Locale, string>
   business: Record<Locale, string>
-  enterprise: Record<Locale, string>
-}[] = [
-  {
-    feature: { en: 'Offline POS & auto-sync', am: 'ያለ ኢንተርኔት POS እና ማመሳሰል' },
-    starter: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    business: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    enterprise: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-  },
-  {
-    feature: { en: 'Multi-branch stock transfers', am: 'የብዙ ቅርንጫፍ ዕቃ ዝውውር' },
-    starter: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    business: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    enterprise: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-  },
-  {
-    feature: { en: 'Online customer catalogue', am: 'የኦንላይን ምርት ካታሎግ' },
-    starter: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    business: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    enterprise: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-  },
-  {
-    feature: { en: 'Automated reports', am: 'ራስ-ሰር ሪፖርቶች' },
-    starter: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    business: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    enterprise: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-  },
-  {
-    feature: { en: 'Local payment / e-receipt export', am: 'የሀገር ውስጥ ክፍያ / ደረሰኝ ውህደት' },
-    starter: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    business: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-    enterprise: { en: 'Confirm in quote', am: 'በዋጋ ጥያቄ ይረጋገጣል' },
-  },
-  {
-    feature: { en: 'Support response commitments', am: 'የድጋፍ ምላሽ ቃል ኪዳን' },
-    starter: { en: 'Agreed in writing', am: 'በጽሑፍ ይስማማሉ' },
-    business: { en: 'Agreed in writing', am: 'በጽሑፍ ይስማማሉ' },
-    enterprise: { en: 'Agreed in writing', am: 'በጽሑፍ ይስማማሉ' },
-  },
-]
+  guesthouse: Record<Locale, string>
+  manufacturing: Record<Locale, string>
+  medical: Record<Locale, string>
+  hotelPlus: Record<Locale, string>
+  premium: Record<Locale, string>
+}
 

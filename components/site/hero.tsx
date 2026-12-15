@@ -65,21 +65,6 @@ export function Hero() {
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
-              href={`${localePath(locale, '/contact')}?intent=trial`}
-              onClick={() => trackEvent('cta_click', { location: 'hero', target: 'trial' })}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90"
-            >
-              {t.hero.primary}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href={`${localePath(locale, '/contact')}?intent=sales&service=mela`}
-              onClick={() => trackEvent('cta_click', { location: 'hero', target: 'demo' })}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-card/90 px-6 text-sm font-semibold text-foreground backdrop-blur-sm transition-all hover:border-primary/50 hover:bg-secondary/60 hover:text-primary"
-            >
-              {t.hero.secondary}
-            </Link>
-            <Link
               href={localePath(locale, '/products/mela-erp')}
               className="inline-flex h-12 items-center justify-center rounded-full px-4 text-sm font-semibold text-primary underline-offset-4 hover:underline"
             >
