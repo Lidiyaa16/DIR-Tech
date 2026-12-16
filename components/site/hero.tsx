@@ -2,10 +2,9 @@
 
 import Link from 'next/link'
 import { useRef, useState } from 'react'
-import { ArrowRight, CheckCircle2, RefreshCw, ShieldCheck, TrendingUp } from 'lucide-react'
+import { CheckCircle2, RefreshCw, ShieldCheck, TrendingUp } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { WebPattern } from '@/components/web-pattern'
-import { trackEvent } from '@/lib/analytics'
 import { localePath } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 

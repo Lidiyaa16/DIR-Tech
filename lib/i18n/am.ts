@@ -120,7 +120,7 @@ export const am: Dictionary = {
           id: 'inventory',
           label: 'ክምችት',
           kpis: [
-            { label: 'የናሙና ምርቶች', value: '4,620', unit: 'ናሙና' },
+            { label: 'ምሳሌያዊ ምርቶች', value: '4,620', unit: 'ናሙና' },
             { label: 'ዝቅተኛ ክምችት', value: '12', unit: 'ናሙና' },
             { label: 'የክምችት ቁጥጥር', value: 'ቀጥታ', unit: '' },
           ],

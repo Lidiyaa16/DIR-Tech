@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { validateContactPayload, type ContactPayload } from '@/lib/contact-validation'
 import { CONTACT } from '@/lib/site-config'
+import { db } from '@/lib/db'
 
 const RATE_WINDOW_MS = 10 * 60 * 1000
 const MAX_REQUESTS_PER_WINDOW = 6
@@ -62,6 +63,35 @@ export async function POST(request: Request) {
 
   const deliveries: string[] = []
   const deliveryErrors: string[] = []
+
+  try {
+    await db.query(
+      `insert into inquiries (
+        id, received_at, intent, name, company, email, phone, service, plan,
+        billing, payment_method, locale, message, consent
+      ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+      [
+        lead.id,
+        lead.receivedAt,
+        lead.intent,
+        lead.name,
+        lead.company || null,
+        lead.email || null,
+        lead.phone || null,
+        lead.service || null,
+        lead.plan || null,
+        lead.billing || null,
+        lead.paymentMethod || null,
+        lead.locale,
+        lead.message,
+        lead.consent,
+      ],
+    )
+    deliveries.push('database')
+  } catch (error) {
+    console.error('[contact-api] Inquiry storage failed', error)
+    return NextResponse.json({ ok: false, error: 'storage_unavailable' }, { status: 503 })
+  }
 
   // Resend transactional email API
   const resendKey = process.env.RESEND_API_KEY?.trim()

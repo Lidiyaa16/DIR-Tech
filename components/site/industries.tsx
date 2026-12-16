@@ -22,7 +22,7 @@ export function Industries() {
     <section id="industries" className="scroll-mt-20 border-y border-border/60 bg-lavender/55 py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading eyebrow={t.industries.eyebrow} title={t.industries.title} sub={t.industries.sub} />
-        <ul className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-3">
           {t.industries.items.map((item, i) => {
             const Icon = INDUSTRY_ICONS[item.id as keyof typeof INDUSTRY_ICONS] ?? Store
             return (

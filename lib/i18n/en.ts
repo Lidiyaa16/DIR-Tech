@@ -120,7 +120,7 @@ export const en = {
           id: 'inventory',
           label: 'Inventory',
           kpis: [
-            { label: 'Sample SKUs', value: '4,620', unit: 'demo' },
+            { label: 'Illustrative SKUs', value: '4,620', unit: 'sample' },
             { label: 'Low-Stock Alerts', value: '12', unit: 'sample' },
             { label: 'Stock Audit', value: 'Real-time', unit: '' },
           ],

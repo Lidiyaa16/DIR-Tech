@@ -16,11 +16,33 @@ The pricing tiers are illustrative starting points, not published offers. Prices
 
 ## Lead capture
 
-`POST /api/contact` validates and rate-limits inquiries, then sends them by email through Resend.
+Customer inquiries are stored in Supabase PostgreSQL and are available only through the private admin dashboard.
+
+### Supabase setup
+
+1. Open the Supabase project SQL Editor.
+2. Run [the inquiry migration](supabase/migrations/20261215_create_inquiries.sql).
+3. In Supabase, open **Database > Connection string** and copy the **Transaction Pooler** connection string.
+4. In Supabase **Database > Settings > SSL Configuration**, download the database CA certificate. Set `DATABASE_URL` and `DATABASE_SSL_CA` in `.env.local` for local development.
+5. Set the same variables and the admin variables in the production hosting provider:
+
+```text
+DATABASE_URL=postgresql://...
+DATABASE_SSL_CA=<contents of the Supabase CA certificate PEM>
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=<strong-private-password>
+ADMIN_SESSION_SECRET=<long-random-secret>
+```
+
+Do not commit `.env.local`. Restart Next.js after changing environment variables.
+Open `/admin/login` to sign in, manage inquiries, and export CSV records.
+Successful admin logins/logouts, failed login attempts, inquiry changes/deletions, and exports are recorded in `admin_activity_log`. Run [the complete admin activity/RLS migration](supabase/migrations/20261216_create_admin_activity_log.sql) in the Supabase SQL Editor before using these actions. It enables RLS, denies direct client-role access, and grants the server's `postgres` role the required database permissions.
+
+`POST /api/contact` validates and rate-limits inquiries, stores them in Supabase, and optionally sends them by email through Resend.
 
 Configure `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` (or a verified `NEXT_PUBLIC_CONTACT_EMAIL`) in `.env.local` or the hosting provider environment. Email subjects include the request category, such as `TRIAL REQUEST`, `SALES REQUEST`, `SUPPORT REQUEST`, `PARTNERS REQUEST`, or `SUBSCRIPTION REQUEST`.
 
-Inquiries are not stored locally or displayed in an admin dashboard. If email delivery is unavailable, the form reports a server error instead of showing a success message.
+Email is a notification channel; inquiries remain available in the admin dashboard when email is not configured or delivery fails. If database storage fails, the form reports a server error instead of showing a success message.
 
 ## Configuration
 
