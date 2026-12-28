@@ -47,7 +47,10 @@ test('next.config.mjs does not silence TypeScript errors and sets security heade
   const config = readFileSync(path.join(ROOT, 'next.config.mjs'), 'utf8')
   assert.equal(config.includes('ignoreBuildErrors'), false)
   assert.ok(config.includes('X-Frame-Options'))
+  assert.ok(config.includes("value: 'SAMEORIGIN'"))
   assert.ok(config.includes('Content-Security-Policy'))
+  assert.ok(config.includes("frame-src 'self' https://www.openstreetmap.org"))
+  assert.ok(config.includes("frame-ancestors 'self'"))
   assert.ok(config.includes('Referrer-Policy'))
   assert.ok(config.includes("'unsafe-eval'"))
 })
@@ -103,8 +106,6 @@ test('all English and Amharic routes exist symmetrically', () => {
     'about/page.tsx',
     'support/page.tsx',
     'contact/page.tsx',
-    'portal/page.tsx',
-    'status/page.tsx',
     'privacy/page.tsx',
     'terms/page.tsx',
     'not-found.tsx',

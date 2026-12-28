@@ -3,12 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { LogIn, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { useLanguage } from '@/components/language-provider'
 import { useTheme } from '@/components/theme-provider'
-import { trackEvent } from '@/lib/analytics'
-import { CONTACT, localePath, switchLocalePath } from '@/lib/site-config'
+import { localePath, switchLocalePath } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 export function Navbar() {
@@ -16,41 +15,34 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const pathname = usePathname() || '/'
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [currentHash, setCurrentHash] = useState('')
   const menuBtnRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null)
 
   const links = [
     { href: localePath(locale, '/products/mela-erp'), label: t.nav.products },
-    { href: localePath(locale, '/pricing'), label: t.nav.pricing },
     { href: localePath(locale, '/services'), label: t.nav.services },
     { href: localePath(locale, '/industries'), label: t.nav.industries },
-    { href: localePath(locale, '/resources'), label: t.nav.resources },
-    { href: localePath(locale, '/about'), label: t.nav.about },
+    { href: localePath(locale, '/#about'), label: t.nav.about },
     { href: localePath(locale, '/support'), label: t.nav.support },
   ]
 
-  const portalHref = CONTACT.portalHref || localePath(locale, '/portal')
-  const isExternalPortal = Boolean(CONTACT.portalHref)
   const enSwitchHref = switchLocalePath(pathname, 'en')
   const amSwitchHref = switchLocalePath(pathname, 'am')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    // Keep the mobile menu closed when browser navigation changes the route.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(false)
   }, [pathname])
 
-  // Escape-to-close, body scroll lock, and accessible focus return
+  useEffect(() => {
+    const syncHash = () => setCurrentHash(window.location.hash)
+    syncHash()
+    window.addEventListener('hashchange', syncHash)
+    return () => window.removeEventListener('hashchange', syncHash)
+  }, [pathname])
+
   useEffect(() => {
     if (!open) return
 
@@ -86,8 +78,8 @@ export function Navbar() {
         }
       }
     }
-    window.addEventListener('keydown', onKeyDown)
 
+    window.addEventListener('keydown', onKeyDown)
     return () => {
       window.clearTimeout(focusTimer)
       document.body.style.overflow = previousOverflow
@@ -97,64 +89,60 @@ export function Navbar() {
 
   const isActiveRoute = (href: string) => {
     const cleanPath = pathname.replace(/\/+$/, '') || '/'
-    const cleanHref = href.replace(/\/+$/, '') || '/'
+    const cleanHref = href.split('#')[0].replace(/\/+$/, '') || '/'
+    if (href.includes('#')) return cleanPath === cleanHref && currentHash === `#${href.split('#')[1]}`
     return cleanPath === cleanHref || (cleanHref !== '/' && cleanHref !== '/am' && cleanPath.startsWith(`${cleanHref}/`))
   }
+  const startNowLabel = locale === 'am' ? 'አሁን ይጀምሩ' : 'START NOW'
 
   return (
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
       >
         {t.nav.skipToContent}
       </a>
 
-      <header
-        className={cn(
-          'sticky top-0 z-50 transition-all duration-300',
-          scrolled || open
-            ? 'border-b border-border/80 bg-background/90 shadow-sm shadow-primary/5 backdrop-blur-xl'
-            : 'border-b border-transparent bg-background/65 backdrop-blur-md',
-        )}
-      >
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:h-20 md:px-6" aria-label="Main">
+      <header className="sticky top-3 z-50 h-16 px-3 sm:px-4">
+        <nav
+          className="mx-auto grid h-full w-full max-w-[1280px] grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border-0 bg-transparent px-4 shadow-none backdrop-blur-0 sm:px-6 lg:gap-5 lg:px-8"
+          aria-label="Main"
+        >
           <Link
             href={localePath(locale, '/')}
-            className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
+            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Logo />
           </Link>
 
-          <ul className="hidden items-center gap-0.5 rounded-full border border-border/60 bg-card/80 p-1 backdrop-blur-md xl:flex">
-            {links.map((l) => {
-              const active = isActiveRoute(l.href)
+          <ul className="hidden justify-self-center items-center gap-1 lg:flex">
+            {links.map((link) => {
+              const active = isActiveRoute(link.href)
               return (
-                <li key={l.href}>
+                <li key={link.href}>
                   <Link
-                    href={l.href}
+                    href={link.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-all',
+                      'relative inline-flex min-h-11 items-center px-2 text-[15px] font-medium uppercase tracking-wide transition-colors after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform',
                       active
-                        ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
-                        : 'text-foreground/80 hover:bg-secondary/70 hover:text-foreground',
+                        ? 'text-foreground after:scale-x-100'
+                        : 'text-muted-foreground hover:text-foreground hover:after:scale-x-100',
                     )}
                   >
-                    {l.label}
+                    {link.label}
                   </Link>
                 </li>
               )
             })}
           </ul>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle theme={theme} onToggle={toggleTheme} label={t.nav.theme} />
-
+          <div className="flex items-center justify-self-end gap-2 sm:gap-3">
             <div
               role="group"
               aria-label={t.nav.language}
-              className="flex h-10 items-center rounded-full border border-border bg-card p-1 text-xs font-semibold shadow-xs"
+              className="hidden h-9 items-center rounded-full border border-white/10 bg-white/5 p-1 text-xs font-semibold sm:flex"
             >
               <Link
                 href={enSwitchHref}
@@ -162,8 +150,8 @@ export function Navbar() {
                 hrefLang="en"
                 aria-current={locale === 'en' ? 'page' : undefined}
                 className={cn(
-                  'rounded-full px-2.5 py-1.5 transition-colors',
-                  locale === 'en' ? 'bg-primary text-primary-foreground' : 'text-foreground/75 hover:text-foreground',
+                  'inline-flex min-h-8 items-center rounded-sm px-2.5 transition-colors',
+                  locale === 'en' ? 'rounded-full bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 EN
@@ -174,132 +162,134 @@ export function Navbar() {
                 hrefLang="am"
                 aria-current={locale === 'am' ? 'page' : undefined}
                 className={cn(
-                  'rounded-full px-2.5 py-1.5 font-ethiopic transition-colors',
-                  locale === 'am' ? 'bg-primary text-primary-foreground' : 'text-foreground/75 hover:text-foreground',
+                  'inline-flex min-h-8 items-center rounded-sm px-2.5 font-ethiopic transition-colors',
+                  locale === 'am' ? 'rounded-full bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 አማ
               </Link>
             </div>
 
-            {isExternalPortal ? (
-              <a
-                href={portalHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('portal_click', { source: 'navbar' })}
-                className="hidden h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary md:inline-flex"
-              >
-                <LogIn className="size-4" aria-hidden="true" />
-                {t.nav.portal}
-              </a>
-            ) : (
-              <Link
-                href={portalHref}
-                onClick={() => trackEvent('portal_click', { source: 'navbar' })}
-                className="hidden h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary md:inline-flex"
-              >
-                <LogIn className="size-4" aria-hidden="true" />
-                {t.nav.portal}
-              </Link>
-            )}
+            <ThemeToggle
+              theme={theme}
+              onToggle={toggleTheme}
+              label={t.nav.theme}
+              className="size-10 rounded-full border border-border/80 bg-background/20 text-primary hover:bg-primary/10 hover:text-primary"
+            />
 
+            <Link
+              href={localePath(locale, '/contact')}
+              className="hidden h-11 items-center gap-2 text-sm font-bold text-gold transition-colors hover:text-primary xl:inline-flex"
+            >
+              {startNowLabel}
+              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </span>
+            </Link>
 
             <button
               ref={menuBtnRef}
               type="button"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-secondary xl:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-panel text-foreground hover:bg-white/10 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t.nav.close : t.nav.menu}
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => setOpen((current) => !current)}
             >
               {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
           </div>
         </nav>
+      </header>
 
-        {open && (
-          <div
-            ref={menuRef}
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t.nav.menu}
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background/98 px-4 pb-8 pt-4 backdrop-blur-xl xl:hidden"
-          >
-            <ul className="flex flex-col gap-1">
-              {links.map((l, idx) => {
-                const active = isActiveRoute(l.href)
+      {open && (
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.nav.menu}
+          className="fixed inset-x-3 top-[4.75rem] z-40 max-h-[calc(100svh-5.5rem)] overflow-y-auto rounded-2xl border border-border bg-background px-4 py-7 shadow-[0_20px_42px_rgba(0,0,0,0.55)] sm:inset-x-4 lg:hidden"
+        >
+          <div className="mx-auto max-w-[1200px]">
+            <ul className="flex flex-col">
+              {links.map((link, index) => {
+                const active = isActiveRoute(link.href)
                 return (
-                  <li key={l.href}>
+                  <li key={link.href} className="border-b border-border">
                     <Link
-                      ref={idx === 0 ? firstMobileLinkRef : undefined}
-                      href={l.href}
+                      ref={index === 0 ? firstMobileLinkRef : undefined}
+                      href={link.href}
                       onClick={() => setOpen(false)}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
-                        active ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-secondary',
+                        'flex min-h-14 items-center text-base font-semibold uppercase tracking-wide',
+                        active ? 'text-primary' : 'text-muted-foreground',
                       )}
                     >
-                      {l.label}
+                      {link.label}
                     </Link>
                   </li>
                 )
               })}
-              <li>
-                <Link
-                  href={localePath(locale, '/contact')}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-base font-medium text-foreground hover:bg-secondary"
-                >
-                  {t.nav.contact}
-                </Link>
-              </li>
             </ul>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {isExternalPortal ? (
-                <a
-                  href={portalHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-semibold text-foreground"
+            <div className="mt-6 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div
+                  role="group"
+                  aria-label={t.nav.language}
+                  className="flex h-11 items-center rounded-md border border-border bg-panel p-1 text-xs font-semibold"
                 >
-                  <LogIn className="size-4" aria-hidden="true" />
-                  {t.nav.portal}
-                </a>
-              ) : (
-                <Link
-                  href={portalHref}
-                  onClick={() => setOpen(false)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card text-sm font-semibold text-foreground"
-                >
-                  <LogIn className="size-4" aria-hidden="true" />
-                  {t.nav.portal}
-                </Link>
-              )}
-
+                  <Link href={enSwitchHref} lang="en" hrefLang="en" className={cn('inline-flex min-h-8 items-center rounded-sm px-2.5', locale === 'en' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground')}>
+                    EN
+                  </Link>
+                  <Link href={amSwitchHref} lang="am" hrefLang="am" className={cn('inline-flex min-h-8 items-center rounded-sm px-2.5 font-ethiopic', locale === 'am' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground')}>
+                    አማ
+                  </Link>
+                </div>
+              </div>
+              <Link
+                href={localePath(locale, '/contact')}
+                onClick={() => setOpen(false)}
+                className="inline-flex h-11 items-center gap-2 font-bold text-gold"
+              >
+                {startNowLabel}
+                <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </span>
+              </Link>
             </div>
           </div>
-        )}
-      </header>
+        </div>
+      )}
     </>
   )
 }
 
-function ThemeToggle({ theme, onToggle, label }: { theme: string; onToggle: () => void; label: string }) {
+function ThemeToggle({
+  theme,
+  onToggle,
+  label,
+  className,
+}: {
+  theme: string
+  onToggle: () => void
+  label: string
+  className?: string
+}) {
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-label={label}
       title={label}
-      className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground/80 shadow-xs transition-colors hover:border-primary/40 hover:bg-secondary hover:text-primary"
+      className={cn(
+        'inline-flex size-11 items-center justify-center rounded-md border border-border bg-panel text-foreground transition-colors hover:border-primary hover:text-primary',
+        className,
+      )}
     >
-      {theme === 'dark' ? <Sun className="size-4 text-gold-text" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+      {theme === 'dark' ? <Sun className="size-4 text-gold" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
     </button>
   )
 }

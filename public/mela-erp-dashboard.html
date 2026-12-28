@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mela ERP Dashboard Preview</title>
+<style>
+:root{--purple:#8b5cf6;--gold:#d4af37;--black:#0b0a10;--surface:#14121b;--border:#302b3a;--white:#fff;--muted:#b8b8bd;--ink:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+.topbar{min-height:78px;background:var(--surface);border-bottom:1px solid var(--border);color:var(--white);display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:14px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:800;letter-spacing:.4px}
+.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.top-actions button,.top-actions span{border:1px solid #ffffff35;border-radius:10px;padding:10px 13px;background:#ffffff12;color:white}
+.layout{display:flex;min-height:calc(100vh - 78px)}
+.sidebar{width:235px;flex-shrink:0;background:var(--surface);padding:16px 12px}
+.search{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--black);color:var(--white);padding:13px;margin-bottom:12px;outline-color:var(--purple)}
+.nav-item{display:block;width:100%;border:0;text-align:left;padding:12px 13px;margin:4px 0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.nav-item:hover,.nav-item.active{background:#8b5cf626;color:var(--white)}
+.content{min-width:0;flex:1}
+.dashboard-panel{background:linear-gradient(120deg,#14121b,#241a37);padding:28px 24px;color:white}
+.heading-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+h1{font-size:clamp(27px,3vw,40px);margin:0;font-weight:800}
+.date-button{border:0;border-radius:11px;background:var(--gold);color:var(--black);padding:13px 17px;font-weight:700;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:20px 22px;display:flex;align-items:center;gap:16px;min-height:112px;color:var(--ink);box-shadow:0 2px 8px #00000030;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;animation:appear .55s both}
+.metric-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 12px 28px #00000070}
+.metric-card:after{content:"";position:absolute;top:0;left:-110%;width:60%;height:100%;background:linear-gradient(100deg,transparent,#ffffff85,transparent);transition:left .65s;pointer-events:none}
+.metric-card:hover:after{left:130%}
+.metric-icon{width:53px;height:53px;border-radius:50%;display:grid;place-items:center;font-size:25px;flex-shrink:0;background:#8b5cf626!important;color:var(--purple)!important}
+.cards .metric-card:nth-child(even) .metric-icon{background:#d4af3726!important;color:var(--gold)!important}
+.metric-label{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.metric-value{font-size:clamp(19px,2vw,27px);font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.trend{margin-left:auto;color:var(--gold);font-size:14px;font-weight:800;white-space:nowrap}
+.lower-panel{padding:16px 24px 28px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:19px;box-shadow:0 2px 8px #00000030}
+.muted{font-size:12px;color:var(--muted);margin-top:5px}
+.progress{height:9px;border-radius:10px;background:var(--border);overflow:hidden;margin-top:12px}
+.progress span{height:100%;display:block;width:0;border-radius:10px;background:linear-gradient(90deg,var(--purple),var(--gold));transition:width 1.3s ease}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+@keyframes appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.sidebar{width:190px}.dashboard-panel{padding:21px 14px}.lower-panel{padding:14px}.cards,.info-grid{gap:10px}.metric-card{padding:14px 11px;gap:9px;min-height:100px;flex-wrap:wrap}.metric-icon{width:39px;height:39px;font-size:19px}.metric-value{font-size:18px}.trend{font-size:11px}}
+@media(max-width:560px){.sidebar{display:none}.topbar{padding:12px}.metric-card{min-height:115px}.trend{margin-left:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">◈ MELA ERP <span style="color:var(--gold)">●</span></div>
+  <div class="top-actions">
+    <button id="refreshButton" type="button">↻ Refresh</button>
+    <button type="button">⊞ POS</button>
+    <button type="button">▣</button>
+    <span>12/27/2026</span>
+    <button type="button">♧ 3</button>
+    <button type="button">User ◉</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <input class="search" type="search" placeholder="⌕  Search menu..." aria-label="Search menu">
+    <button class="nav-item active" type="button">⌂　Home</button>
+    <button class="nav-item" type="button">♙　User Management　‹</button>
+    <button class="nav-item" type="button">▤　Contacts　‹</button>
+    <button class="nav-item" type="button">◇　Products　‹</button>
+    <button class="nav-item" type="button">♧　Manufacturing</button>
+    <button class="nav-item" type="button">⇩　Purchases　‹</button>
+    <button class="nav-item" type="button">⇧　Sell　‹</button>
+    <button class="nav-item" type="button">▣　Stock Transfers</button>
+    <button class="nav-item" type="button">▤　Stock Adjustment</button>
+    <button class="nav-item" type="button">▧　Expenses</button>
+    <button class="nav-item" type="button">⌂　HMS</button>
+    <button class="nav-item" type="button">▤　Reports　‹</button>
+    <button class="nav-item" type="button">✉　Notification Templates</button>
+  </aside>
+
+  <main class="content">
+    <section class="dashboard-panel">
+      <div class="heading-row">
+        <h1>Welcome to Mela ERP</h1>
+        <button class="date-button" id="dateButton" type="button">▦ Filter by date⌄</button>
+      </div>
+      <div class="cards">
+        <article class="metric-card"><span class="metric-icon">▣</span><div><span class="metric-label">Total Sales</span><div class="metric-value" data-value="12450">ብር 0.00</div></div><span class="trend">↑ 12%</span></article>
+        <article class="metric-card"><span class="metric-icon">◈</span><div><span class="metric-label">Net　ⓘ</span><div class="metric-value" data-value="10820">ብር 0.00</div></div><span class="trend">↑ 10%</span></article>
+        <article class="metric-card"><span class="metric-icon">▤</span><div><span class="metric-label">Invoice due</span><div class="metric-value" data-value="2150">ብር 0.00</div></div><span class="trend">↑ 5%</span></article>
+        <article class="metric-card"><span class="metric-icon">⇄</span><div><span class="metric-label">Total Sell Return　ⓘ</span><div class="metric-value" data-value="1120">ብር 0.00</div></div><span class="trend">↑ 3%</span></article>
+        <article class="metric-card"><span class="metric-icon">⇩</span><div><span class="metric-label">Total purchase</span><div class="metric-value" data-value="8760">ብር 0.00</div></div><span class="trend">↑ 8%</span></article>
+        <article class="metric-card"><span class="metric-icon">!</span><div><span class="metric-label">Purchase due</span><div class="metric-value" data-value="1980">ብር 0.00</div></div><span class="trend">↑ 6%</span></article>
+      </div>
+    </section>
+
+    <section class="lower-panel">
+      <div class="cards">
+        <article class="metric-card"><span class="metric-icon">↶</span><div><span class="metric-label">Total Purchase Return　ⓘ</span><div class="metric-value" data-value="720">ብር 0.00</div></div></article>
+        <article class="metric-card"><span class="metric-icon">▣</span><div><span class="metric-label">Expense</span><div class="metric-value" data-value="650">ብር 0.00</div></div></article>
+      </div>
+      <div class="info-grid">
+        <div class="info-card"><strong>Sales performance</strong><div class="muted">Demo target achievement</div><div style="display:flex;justify-content:space-between;margin-top:15px;font-size:14px"><span>Monthly target</span><strong>78%</strong></div><div class="progress"><span data-width="78"></span></div></div>
+        <div class="info-card"><strong>Business activity</strong><div class="muted">Dashboard status</div><div style="display:flex;justify-content:space-between;margin-top:15px;font-size:14px"><span>System status</span><strong style="color:var(--gold)">● Active</strong></div><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px"><span>Animation</span><strong id="activityStatus" style="color:var(--gold)">● Running</strong></div></div>
+      </div>
+      <div class="footer">Interactive dashboard preview · Figures shown are sample data</div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const money = value => "ብር " + value.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  function countUp(element, duration = 1400) {
+    const target = Number(element.dataset.value);
+    const startTime = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = money(target * eased);
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  function animateDashboard() {
+    document.querySelectorAll(".metric-value").forEach(element => {
+      element.textContent = money(0);
+      countUp(element);
+    });
+    document.querySelectorAll(".progress span").forEach(bar => {
+      bar.style.width = bar.dataset.width + "%";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", animateDashboard);
+  if (document.readyState !== "loading") animateDashboard();
+
+  document.getElementById("refreshButton").addEventListener("click", event => {
+    animateDashboard();
+    const button = event.currentTarget;
+    button.textContent = "✓ Updated";
+    setTimeout(() => button.textContent = "↻ Refresh", 1200);
+  });
+
+  document.getElementById("dateButton").addEventListener("click", event => {
+    const button = event.currentTarget;
+    button.textContent = button.textContent.includes("Today")
+      ? "▦ Filter by date⌄"
+      : "▦ Today · 12/27/2026";
+  });
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.addEventListener("click", () => {
+      document.querySelectorAll(".nav-item").forEach(nav => nav.classList.remove("active"));
+      item.classList.add("active");
+    });
+  });
+
+  let tick = 0;
+  setInterval(() => {
+    tick++;
+    const status = document.getElementById("activityStatus");
+    if (status) status.textContent = tick % 2 ? "● Live activity" : "● Running";
+  }, 3000);
+})();
+</script>
+</body>
+</html>

@@ -131,7 +131,7 @@ export function ServicesPageView({ locale }: { locale: Locale }) {
               <p className="mt-2 text-sm text-muted-foreground">
                 {isAm
                   ? 'የምርት ቡድናችን መላ ኢአርፒን ከድርጅትዎ ነባር የሂሳብ ወይም የሽያጭ ሲስተሞች ጋር ሊያገናኝ ይችላል።'
-                  : 'Our engineering team builds custom APIs, payment connectors, and company web portals integrated with Mela ERP.'}
+                  : 'Our engineering team builds custom business applications and web solutions around agreed project requirements.'}
               </p>
             </div>
             <Link

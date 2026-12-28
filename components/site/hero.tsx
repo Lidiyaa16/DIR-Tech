@@ -51,7 +51,7 @@ export function Hero() {
 
           <h1 className="mt-5 text-balance font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.55rem]">
             {t.hero.title[0]}{' '}
-            <span className="bg-gradient-to-r from-primary via-[#8b5cf6] to-gold bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary to-gold bg-clip-text text-transparent">
               {t.hero.title[1]}
             </span>{' '}
             {t.hero.title[2]}
@@ -98,8 +98,8 @@ export function Hero() {
                 <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold-soft px-2.5 py-0.5 text-xs font-semibold text-gold-text">
                   {d.sampleBadge}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                  <span className="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-semibold text-gold">
+                  <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
                   {d.live}
                 </span>
               </div>
@@ -203,7 +203,7 @@ export function Hero() {
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-primary shadow-xs">
                     <RefreshCw className="size-4" aria-hidden="true" />
                   </span>
-                  <p className="text-xs font-semibold text-foreground">{d.synced}</p>
+                  <p className="text-xs font-semibold text-foreground">{d.overview}</p>
                 </div>
                 <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-lavender/65 p-3">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-gold-text shadow-xs">

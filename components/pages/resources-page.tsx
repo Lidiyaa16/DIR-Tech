@@ -25,8 +25,8 @@ export function ResourcesPageView({ locale }: { locale: Locale }) {
           </h1>
           <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-muted-foreground md:text-lg">
             {isAm
-              ? 'ስለ ኦፍላይን POS፣ የቫት እና ኤሌክትሮኒክ ደረሰኝ ዝግጁነት፣ የኢአርፒ ምርጫ እና የመላ ኢአርፒ የምርት እድገት ያንብቡ።'
-              : 'Read operational guides on offline POS, VAT & e-receipt readiness, choosing an ERP, and track what is shipping next in Mela ERP.'}
+              ? 'ስለ የኢአርፒ ምርጫ፣ የንግድ ሂደቶች እና የመላ ኢአርፒ የምርት እድገት ያንብቡ።'
+              : 'Read practical guides on choosing an ERP, improving business workflows, and tracking Mela ERP product updates.'}
           </p>
         </div>
       </section>
@@ -73,8 +73,8 @@ export function ResourcesPageView({ locale }: { locale: Locale }) {
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {isAm
-                    ? 'የኦፍላይን ሙከራ፣ የቫት ወጪ፣ የሰራተኛ ፈቃድ እና የአካባቢ ድጋፍ ጥያቄዎችን በአንድ ዝርዝር ይጠይቁ።'
-                    : 'Includes offline resilience checks, VAT export verification, multi-branch transfer tests, and total ETB cost questions.'}
+                    ? 'የቅርንጫፍ ሂደቶች፣ የተጠቃሚ ፈቃድ፣ የክምችት ቁጥጥር እና የአጠቃላይ ወጪ ጥያቄዎችን በአንድ ዝርዝር ይጠይቁ።'
+                    : 'Includes multi-branch workflow checks, user access, inventory control, and total ETB cost questions.'}
                 </p>
               </div>
               <Link

@@ -9,7 +9,7 @@ const scriptSrc = [
 const securityHeaders = [
   {
     key: 'X-Frame-Options',
-    value: 'DENY',
+    value: 'SAMEORIGIN',
   },
   {
     key: 'X-Content-Type-Options',
@@ -36,8 +36,8 @@ const securityHeaders = [
       "img-src 'self' data: https:",
       "font-src 'self' data:",
       "connect-src 'self' https://vitals.vercel-insights.com",
-      'frame-src https://www.openstreetmap.org',
-      "frame-ancestors 'none'",
+      "frame-src 'self' https://www.openstreetmap.org",
+      "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
       "object-src 'none'",

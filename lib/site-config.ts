@@ -19,7 +19,6 @@ export const CONTACT = {
   companyWebsiteHref: SITE_URL,
   productDomain: 'mela.et',
   productWebsiteHref: 'https://mela.et',
-  portalHref: process.env.NEXT_PUBLIC_PORTAL_URL?.trim() || '',
   whatsappHref: process.env.NEXT_PUBLIC_WHATSAPP_URL?.trim() || 'https://wa.me/251911530217',
   telegramHref: process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() || '',
   facebookHref: process.env.NEXT_PUBLIC_FACEBOOK_URL?.trim() || '',
