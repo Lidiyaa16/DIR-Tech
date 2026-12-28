@@ -24,7 +24,7 @@ export function FloatingContact() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('whatsapp_click', { location: 'floating_mobile' })}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#146c3a] text-sm font-semibold text-white transition-colors hover:bg-[#10582f]"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-gold text-sm font-semibold text-black transition-colors hover:bg-gold/90"
         >
           <MessageCircle className="size-4" aria-hidden="true" />
           {t.floating.whatsapp}
@@ -36,7 +36,7 @@ export function FloatingContact() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent('whatsapp_click', { location: 'floating_desktop' })}
-        className="fixed bottom-5 right-5 z-40 hidden h-11 items-center gap-2 rounded-full bg-[#146c3a] px-4 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#10582f] md:inline-flex"
+        className="fixed bottom-5 right-5 z-40 hidden h-11 items-center gap-2 rounded-full bg-gold px-4 text-sm font-semibold text-black shadow-lg transition-all hover:-translate-y-0.5 hover:bg-gold/90 md:inline-flex"
       >
         <MessageCircle className="size-4" aria-hidden="true" />
         {t.floating.desktopSupport}

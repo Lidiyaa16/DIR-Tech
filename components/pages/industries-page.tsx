@@ -88,7 +88,6 @@ export function IndustryDetailPageView({ locale, industryId }: { locale: Locale;
 
 export function IndustriesPageView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
-  const isAm = locale === 'am'
 
   return (
     <div className="bg-background">
@@ -124,21 +123,6 @@ export function IndustriesPageView({ locale }: { locale: Locale }) {
                   </span>
                   <h2 className="mt-6 font-display text-xl font-bold text-foreground">{ind.name}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{ind.summary}</p>
-                </div>
-                <div className="mt-7 flex flex-wrap gap-4">
-                  <Link
-                    href={localePath(locale, `/industries/${ind.id}`)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    {isAm ? 'የዘርፍ ዝርዝሮች' : 'Industry details'}
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    href={`${localePath(locale, '/contact')}?intent=sales&service=mela`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:underline"
-                  >
-                    {isAm ? 'ማሳያ ይጠይቁ' : 'Request a demo'}
-                  </Link>
                 </div>
               </article>
             )

@@ -4,6 +4,7 @@ import { CookieNotice } from '@/components/site/cookie-notice'
 import { FloatingContact } from '@/components/site/floating-contact'
 import { Footer } from '@/components/site/footer'
 import { Navbar } from '@/components/site/navbar'
+import { PageTransitions } from '@/components/page-transitions'
 import type { Locale } from '@/lib/site-config'
 
 export function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
@@ -12,7 +13,10 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
       <LanguageProvider locale={locale}>
         <div id="top" />
         <Navbar />
-        <main id="main-content">{children}</main>
+        <PageTransitions />
+        <main id="main-content">
+          <div className="route-content">{children}</div>
+        </main>
         <Footer />
         <FloatingContact />
         <CookieNotice />

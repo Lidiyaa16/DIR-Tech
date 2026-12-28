@@ -36,7 +36,6 @@ export function Footer() {
     { href: localePath(locale, '/products/mela-erp'), label: t.nav.products },
     { href: localePath(locale, '/pricing'), label: t.nav.pricing },
     { href: localePath(locale, '/industries'), label: t.nav.industries },
-    { href: localePath(locale, '/portal'), label: t.nav.portal },
   ]
 
   const companyLinks = [
@@ -49,7 +48,6 @@ export function Footer() {
   const resourceLinks = [
     { href: localePath(locale, '/resources'), label: t.nav.resources },
     { href: localePath(locale, '/support'), label: t.nav.support },
-    { href: localePath(locale, '/status'), label: t.footer.status },
     { href: localePath(locale, '/privacy'), label: t.footer.privacy },
     { href: localePath(locale, '/terms'), label: t.footer.terms },
   ]

@@ -8,10 +8,10 @@ export function AboutPageView({ locale }: { locale: Locale }) {
 
   const teams = [
     {
-      role: isAm ? 'የምርት ምህንድስና እና POS' : 'Product Engineering & Offline POS',
+      role: isAm ? 'የምርት ምህንድስና እና POS' : 'Product Engineering & POS',
       desc: isAm
-        ? 'የመላ ኢአርፒን ዋና መድረክ፣ የኦፍላይን ማመሳሰልን እና የሪፖርት ሲስተሞችን ይገነባል።'
-        : 'Builds and maintains Mela ERP core workflows, offline-sync engines, and automated reporting.',
+        ? 'የመላ ኢአርፒን ዋና መድረክ እና የሪፖርት ሲስተሞችን ይገነባል።'
+        : 'Builds and maintains Mela ERP core workflows and operational reporting.',
     },
     {
       role: isAm ? 'ብጁ ሶፍትዌር እና የድር ልማት' : 'Custom Software & Web Engineering',

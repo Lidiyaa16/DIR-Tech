@@ -48,19 +48,19 @@ export const INDUSTRY_CASE_PROFILES: CaseStudyScenario[] = [
       am: 'ፋርማሲ በተለያዩ መሸጫ ቦታዎች ወይም ቅርንጫፎች ያለውን ክምችት እና የማብቂያ ቀን ክትትል ማስተባበር ሊያስፈልገው ይችላል።',
     },
     solution: {
-      en: 'Use a product demo to verify which inventory, expiry, branch-transfer, and offline POS workflows are currently supported.',
-      am: 'የክምችት፣ የማብቂያ ቀን፣ የቅርንጫፍ ዝውውር እና የኦፍላይን POS ሂደቶች አሁን እንደሚደገፉ በምርት ማሳያ ያረጋግጡ።',
+      en: 'Use a product demo to verify which inventory, expiry, and branch-transfer workflows are currently supported.',
+      am: 'የክምችት፣ የማብቂያ ቀን እና የቅርንጫፍ ዝውውር ሂደቶች አሁን እንደሚደገፉ በምርት ማሳያ ያረጋግጡ።',
     },
     outcomes: {
       en: [
         'Can the product flag low stock or approaching expiry for your catalogue?',
         'Which sales and tax reports are currently available?',
-        'How does the POS behave during internet interruptions on your devices?',
+        'Which sales and transaction workflows are available for your devices?',
       ],
       am: [
         'ምርቱ ዝቅተኛ ክምችትን ወይም የሚያበቃ ጊዜን ማሳወቅ ይችላል?',
         'አሁን ምን የሽያጭ እና የታክስ ሪፖርቶች ይገኛሉ?',
-        'በመሣሪያዎ ላይ ኢንተርኔት ሲቋረጥ POS እንዴት ይሰራል?',
+        'ለመሣሪያዎ የሚገኙ የሽያጭ እና የግብይት ሂደቶች ምንድን ናቸው?',
       ],
     },
     isIllustrativeProfile: true,

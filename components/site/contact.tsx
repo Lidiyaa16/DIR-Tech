@@ -186,7 +186,7 @@ function ContactFormInner() {
     : ''
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-background py-20 md:py-24">
+    <section id="contact" className="scroll-mt-20 bg-background py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading eyebrow={c.eyebrow} title={c.title} sub={c.sub} />
 
@@ -367,7 +367,7 @@ function ContactFormInner() {
 
               <div aria-live="polite" className="mt-4 min-h-5 text-sm">
                 {status === 'sent' && (
-                  <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 font-medium text-emerald-800 dark:text-emerald-300">
+                  <p className="rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 font-medium text-gold">
                     {c.form.success}
                   </p>
                 )}
@@ -425,7 +425,7 @@ function ContactFormInner() {
                       className={cn(
                         'inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
                         copiedKey === key
-                          ? 'border-emerald-600/40 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+                          ? 'border-gold/40 bg-gold/15 text-gold'
                           : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary',
                       )}
                     >
@@ -452,7 +452,7 @@ function ContactFormInner() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { location: 'contact_card' })}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#146c3a] text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#10582f]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold text-sm font-semibold text-black shadow-sm transition-all hover:-translate-y-0.5 hover:bg-gold/90"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 {c.whatsapp}
@@ -463,7 +463,7 @@ function ContactFormInner() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('telegram_click', { location: 'contact_card' })}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#136696] text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#0f537a]"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:brightness-110"
                 >
                   <Send className="size-4" aria-hidden="true" />
                   {c.telegram}

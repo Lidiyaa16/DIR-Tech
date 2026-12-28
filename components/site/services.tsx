@@ -58,12 +58,6 @@ export function Services() {
                       {t.services.inquire}
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
-                    <Link
-                      href={localePath(locale, `/services/${s.id}`)}
-                      className="text-xs font-semibold text-muted-foreground hover:text-foreground hover:underline"
-                    >
-                      {t.services.learnMore}
-                    </Link>
                   </div>
                 </article>
               </Reveal>

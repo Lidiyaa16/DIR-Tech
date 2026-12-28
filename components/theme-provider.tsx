@@ -15,16 +15,15 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 const STORAGE_KEY = 'dir-theme-v2'
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('light')
+  const [theme, setThemeState] = useState<Theme>('dark')
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY)
-    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
-    const initial: Theme = saved === 'dark' || (!saved && prefersDark) ? 'dark' : 'light'
-    // Restore browser-only theme preference after hydration.
+    const initial: Theme = saved === 'light' ? 'light' : 'dark'
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(initial)
     document.documentElement.classList.toggle('dark', initial === 'dark')
+    document.documentElement.classList.toggle('light', initial === 'light')
     document.documentElement.style.colorScheme = initial
   }, [])
 
@@ -32,6 +31,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemeState(next)
     window.localStorage.setItem(STORAGE_KEY, next)
     document.documentElement.classList.toggle('dark', next === 'dark')
+    document.documentElement.classList.toggle('light', next === 'light')
     document.documentElement.style.colorScheme = next
   }, [])
 

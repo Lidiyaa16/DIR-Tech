@@ -10,9 +10,9 @@ Bilingual (English and Amharic) company and Mela ERP website built with Next.js 
 - Services: `/services`, `/services/[slug]`, and their `/am` equivalents
 - Industries: `/industries`, `/industries/[slug]`, and their `/am` equivalents
 - Customer workflow examples: `/customers` and `/am/customers`
-- Resources, support, about, contact, portal, status, and legal pages: available in both locales
+- Resources, support, about, contact, and legal pages: available in both locales
 
-The pricing tiers are illustrative starting points, not published offers. Prices, payment methods, trial availability, feature scope, renewal terms, and support commitments are confirmed separately in writing. Industry profiles are illustrative workflows, not customer case studies or measured outcomes. The status page does not claim live monitoring.
+The pricing tiers are illustrative starting points, not published offers. Prices, payment methods, trial availability, feature scope, renewal terms, and support commitments are confirmed separately in writing. Industry profiles are illustrative workflows, not customer case studies or measured outcomes.
 
 ## Lead capture
 
@@ -46,7 +46,7 @@ Email is a notification channel; inquiries remain available in the admin dashboa
 
 ## Configuration
 
-Copy `.env.example` to `.env.local` and set only verified values. In particular, set `NEXT_PUBLIC_SITE_URL` to the canonical company domain before deployment; canonical and alternate-language metadata and the sitemap are withheld until that domain is configured. Optional contact channels, company details, map coordinates, and the subscriber portal link are omitted from the site unless configured.
+Copy `.env.example` to `.env.local` and set only verified values. In particular, set `NEXT_PUBLIC_SITE_URL` to the canonical company domain before deployment; canonical and alternate-language metadata and the sitemap are withheld until that domain is configured. Optional contact channels, company details, and map coordinates are omitted from the site unless configured.
 
 Never commit `.env.local` or provider credentials.
 

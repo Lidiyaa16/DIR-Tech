@@ -16,10 +16,10 @@ export const sharedMetadata: Metadata = {
 }
 
 export const sharedViewport: Viewport = {
-  colorScheme: 'light dark',
+  colorScheme: 'dark light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#6d3ed6' },
-    { media: '(prefers-color-scheme: dark)', color: '#17132a' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0A10' },
+    { media: '(prefers-color-scheme: light)', color: '#F5F2EC' },
   ],
 }
 

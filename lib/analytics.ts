@@ -7,7 +7,6 @@ export type AnalyticsEventName =
   | 'whatsapp_click'
   | 'telegram_click'
   | 'phone_click'
-  | 'portal_click'
   | 'pricing_billing_toggle'
   | 'plan_select'
   | 'form_submit'

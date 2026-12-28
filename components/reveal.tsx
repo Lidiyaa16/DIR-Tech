@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { AccentHeading } from '@/components/accent-heading'
 import { cn } from '@/lib/utils'
 
 export function Reveal({
@@ -78,14 +79,15 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn(align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl text-left', className)}>
-      <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary dark:border-primary/30 dark:bg-primary/15">
-        <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
+      <p className="site-eyebrow">
         {eyebrow}
       </p>
-      <h2 className="mt-4 text-balance font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-[2.45rem] lg:leading-[1.16]">
-        {title}
-      </h2>
-      {sub && <p className="mt-4 max-w-[65ch] text-pretty text-base leading-relaxed text-muted-foreground md:text-lg mx-auto">{sub}</p>}
+      <AccentHeading
+        as="h2"
+        title={title}
+        className="mt-4 text-balance font-display text-[clamp(2.25rem,5vw,4rem)] font-black leading-[1.15] text-foreground"
+      />
+      {sub && <p className="mx-auto mt-5 max-w-[680px] text-pretty text-lg leading-[1.6] text-muted-foreground md:text-xl">{sub}</p>}
     </Reveal>
   )
 }

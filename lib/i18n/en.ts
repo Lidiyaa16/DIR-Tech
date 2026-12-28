@@ -6,9 +6,9 @@ export const en = {
       'Dir Technologies PLC builds Mela ERP, business websites, and custom software in Addis Ababa, helping Ethiopian SMEs connect branches, automate inventory, and grow.',
     pages: {
       products: {
-        title: 'Mela ERP | Offline POS, Inventory & Multi-Branch ERP in Ethiopia',
+        title: 'Mela ERP | Business Software in Ethiopia',
         description:
-          'Explore Mela ERP by Dir Technologies PLC. Ask about current POS, inventory, and multi-branch workflows and request a product demonstration.',
+          'Mela ERP brings sales, inventory, finance, and HR together, reducing manual work and supporting real-time operations and business decisions.',
       },
       pricing: {
         title: 'Mela ERP Pricing & Quote Requests | Dir Technologies PLC',
@@ -33,7 +33,7 @@ export const en = {
       resources: {
         title: 'Resources, Guides & Product Changelog | Dir Technologies PLC',
         description:
-          'Practical guides on offline POS, VAT and e-receipt readiness, ERP selection, plus Mela ERP updates and roadmap.',
+          'Practical guides on ERP selection, business workflows, and Mela ERP updates.',
       },
       about: {
         title: 'About Dir Technologies PLC | Software & IT Services',
@@ -50,16 +50,6 @@ export const en = {
         description:
           'Request a Mela ERP demo or trial information, ask for support, or discuss a custom software project with Dir Technologies PLC.',
       },
-      portal: {
-        title: 'Customer Portal & Subscriber Access | Mela ERP',
-        description:
-          'Find the configured Mela ERP subscriber portal or request account-access assistance.',
-      },
-      status: {
-        title: 'Service Status & Uptime Transparency | Dir Technologies PLC',
-        description:
-          'Service status page. Live monitoring is not currently configured; contact support to confirm current service conditions.',
-      },
       privacy: {
         title: 'Privacy Policy | Dir Technologies PLC',
         description:
@@ -74,7 +64,7 @@ export const en = {
   },
   nav: {
     home: 'Home',
-    products: 'Mela ERP',
+    products: 'Our product',
     pricing: 'Pricing',
     services: 'Services',
     industries: 'Industries',
@@ -83,7 +73,7 @@ export const en = {
     about: 'About',
     support: 'Support',
     contact: 'Contact',
-    portal: 'Customer Portal',
+    startProject: 'Start a project',
     cta: 'Ask about a trial',
     menu: 'Open menu',
     close: 'Close menu',
@@ -93,24 +83,24 @@ export const en = {
   },
   hero: {
     eyebrow: 'Dir Technologies PLC · Addis Ababa, Ethiopia',
-    title: ['Run every branch', 'from one system', 'even offline.'],
+    title: ['Run every branch', 'from one system', 'with clearer control.'],
     tagline: 'Your Business, Connected. Your Growth, Automated.',
     sub: 'Built by Dir Technologies PLC for Ethiopian businesses. Explore Mela ERP workflows for POS sales, inventory, and purchases — alongside custom web and software engineering.',
-    primary: 'Request a demo or trial details',
+    primary: 'Request product information',
     secondary: 'Book a live demo',
     exploreMela: 'Explore Mela ERP',
-    trust: ['Request trial availability', 'Offline POS resilient', 'Local support'],
+    trust: ['Request trial availability', 'Operational visibility', 'Local support'],
     dashboard: {
       title: 'Mela ERP — Interactive Preview',
       sampleBadge: 'Sample data',
-      live: 'Offline-ready sync',
+      live: 'Operational overview',
       tabs: [
         {
           id: 'sales',
           label: 'Sales & POS',
           kpis: [
-            { label: 'POS Checkout', value: 'Offline', unit: 'capable' },
-            { label: 'Order Queue', value: 'Auto', unit: 'sync' },
+            { label: 'POS Checkout', value: 'Sales', unit: 'recording' },
+            { label: 'Order Queue', value: 'Clear', unit: 'workflow' },
             { label: 'Reports', value: 'Built-in', unit: '' },
           ],
           bars: [38, 52, 45, 68, 58, 80, 72, 92],
@@ -140,7 +130,7 @@ export const en = {
         },
       ],
       axisLabels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Now'],
-      synced: 'Multi-branch sync when online',
+      overview: 'Multi-branch overview',
       automated: 'Operational reports',
     },
   },
@@ -149,7 +139,6 @@ export const en = {
     title: 'Engineering & advisory built around your operations',
     sub: 'Alongside our flagship Mela ERP platform, Dir Technologies PLC partners with organizations on IT strategy, high-converting websites, and tailored software.',
     inquire: 'Request this service',
-    learnMore: 'View service details',
     items: [
       {
         id: 'consulting',
@@ -178,11 +167,11 @@ export const en = {
     melaTitle: 'Mela ERP',
     melaTagline: 'Your Business, in One System',
     melaDesc:
-      'Mela ERP is business software developed by Dir Technologies PLC for Ethiopian organizations. Discuss current modules, supported workflows, and implementation scope with the team.',
+      'Mela ERP brings sales, inventory, finance, and HR together to reduce manual work, support real-time operational tracking, and help businesses make informed decisions.',
     highlights: [
       { value: 'Reports', label: 'Operational' },
-      { value: 'Offline', label: 'POS resilient' },
-      { value: 'Multi', label: 'Branch sync' },
+      { value: 'POS', label: 'Sales workflow' },
+      { value: 'Multi', label: 'Branch visibility' },
     ],
     benefits: [
       'Operational reporting options',
@@ -195,14 +184,13 @@ export const en = {
     visit: 'Visit mela.et',
     demo: 'Book Mela ERP demo',
     viewDetails: 'Full product tour & modules',
-    viewPricing: 'Request a quote',
+    viewPricing: 'View Subscription Plans',
     labEyebrow: 'Roadmap & Custom Builds',
     soonTitle: 'Expanding the Ethiopian business suite',
     soonDesc:
       'The items below are planned or under discussion; availability and delivery dates are not promised.',
     upcomingItems: [
       { title: 'Mela Mobile Owner App', status: 'Planned' },
-      { title: 'Local Payment & E-Receipt Sync (Chapa, ArifPay, Telebirr)', status: 'Planned' },
       { title: 'Custom Industry REST & Webhook APIs', status: 'Planned' },
     ],
     labCta: 'Discuss a custom integration',
@@ -217,8 +205,8 @@ export const en = {
         desc: 'Review available inventory and expiry workflows against your organization’s requirements.',
       },
       {
-        title: 'Offline workflow',
-        desc: 'Ask the team to demonstrate offline behavior with your devices and connectivity conditions.',
+        title: 'Operational workflow',
+        desc: 'Review how Mela ERP supports the sales and inventory workflows your team uses.',
       },
       {
         title: 'Operational reporting',
@@ -283,7 +271,7 @@ export const en = {
       {
         id: 'pharmacy',
         name: 'Healthcare & Pharmacy',
-        summary: 'Batch and expiry-date alerts, controlled user roles, and offline-resilient counter billing.',
+        summary: 'Medicine stock, expiry management, sales recording, and inventory control.',
       },
       {
         id: 'education',
@@ -297,21 +285,11 @@ export const en = {
       },
     ],
   },
-  customersSection: {
-    eyebrow: 'Workflow Outcomes',
-    title: 'Designed for real Ethiopian business workflows',
-    sub: 'Explore illustrative industry workflows. These are not customer case studies; no client names or verified outcomes are published here.',
-    profileBadge: 'Workflow scenario',
-    challengeLabel: 'Operational challenge',
-    solutionLabel: 'Mela ERP workflow',
-    outcomesLabel: 'Workflow considerations (not customer results)',
-    cta: 'See illustrative workflow profiles',
-  },
   pricingPreview: {
     eyebrow: 'Plans & Quotes',
     title: 'Discuss the right Mela ERP scope for your business',
     sub: 'Plan names are starting points only. Request a written quote to confirm features, pricing, payment options, and any trial availability.',
-    customPrice: 'Request a quote',
+    customPrice: 'View Subscription Plans',
     quoteNote: 'Final scope and pricing confirmed in writing.',
     fullPricingCta: 'Compare all plans & add-ons',
   },
@@ -327,15 +305,15 @@ export const en = {
       },
       {
         q: 'What can Mela ERP manage?',
-        a: 'Mela ERP is business software by Dir Technologies PLC. Ask the team to confirm current modules, supported workflows, and implementation scope for your organization.',
+        a: 'Mela ERP helps businesses manage their daily operational workflows from anywhere. It provides comprehensive control over purchasing and sales, generates business reports, and helps manage revenue, expenses, and loan accounts, giving business owners better visibility and control over their operations.',
       },
       {
         q: 'How are Mela ERP packages priced?',
-        a: 'Pricing is not published here. Request a written quote so that scope, recurring costs, payment options, and any applicable trial are confirmed for your business.',
+        a: 'Mela ERP offers different subscription packages with clearly listed prices. Visit our Subscription Plans page to explore the available packages and choose the option that suits your business.',
       },
       {
-        q: 'Can Mela ERP work without internet?',
-        a: 'Offline behavior can depend on configuration and devices. Ask the team to demonstrate the exact sales and synchronization workflow for your setup.',
+        q: 'Can Mela ERP import an existing Excel product list?',
+        a: 'Yes. Mela ERP allows customers to import their existing Excel product lists, provided the files follow the supported data format and import requirements. The system allows users to import supported files.',
       },
       {
         q: 'How do we get started or test Mela ERP?',
@@ -418,7 +396,6 @@ export const en = {
     rights: '© 2026 Dir Technologies PLC. All rights reserved. Mela ERP is a product of Dir Technologies PLC.',
     privacy: 'Privacy Policy',
     terms: 'Terms & SLA',
-    status: 'Service Status',
   },
   floating: {
     call: 'Call us',

@@ -1,10 +1,9 @@
 'use client'
 
-import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowRight, Clock, LifeBuoy, MessageCircle, Search, Send } from 'lucide-react'
+import { LifeBuoy, MessageCircle, Search } from 'lucide-react'
 import { HELP_CENTER_ARTICLES } from '@/lib/resources'
-import { CONTACT, localePath, type Locale } from '@/lib/site-config'
+import { CONTACT, type Locale } from '@/lib/site-config'
 
 export function SupportPageView({ locale }: { locale: Locale }) {
   const isAm = locale === 'am'
@@ -21,16 +20,16 @@ export function SupportPageView({ locale }: { locale: Locale }) {
 
   const onboardingSteps = isAm
     ? [
-        { step: '01', title: 'ምዝገባ እና የጥቅል ማዋቀር', desc: 'የቅርንጫፎች ብዛት፣ የሰራተኛ ሚናዎች እና የቫት/ደረሰኝ መቼቶች ይዘጋጃሉ።' },
-        { step: '02', title: 'የኤክሴል መረጃ ጭነት', desc: 'ያለዎትን የምርት ዝርዝር፣ ዋጋ እና መነሻ ክምችት ወደ መላ ኢአርፒ እናስገባለን።' },
-        { step: '03', title: 'የሰራተኛ ስልጠና', desc: 'ለገንዘብ ተቀባዮች እና ለስራ አስኪያጆች በአማርኛ ወይም በእንግሊዝኛ ስልጠና እንሰጣለን።' },
-        { step: '04', title: 'ቀጥታ አገልግሎት እና ድጋፍ', desc: 'በስልክ፣ በዋትስአፕ እና በቴሌግራም የዕለት ተዕለት ድጋፍ ይቀጥላል።' },
+        { step: '01', title: 'የስራ ቦታ እና የቅርንጫፍ ማዋቀር', desc: 'ደንበኞች የመላ ኢአርፒ ስራ ቦታቸውን እንዲጀምሩ እንረዳለን።' },
+        { step: '02', title: 'ለገንዘብ ተቀባይ፣ ለመጋዘን ሰራተኞች እና ለአስተዳዳሪዎች ስልጠና', desc: 'ለተለያዩ ተጠቃሚዎች እና ሚናዎች የስልጠና መመሪያ እንሰጣለን።' },
+        { step: '03', title: 'መጀመር', desc: 'ያሉትን ባህሪያት እና የስራ ሂደቶች እንዴት እንደሚጠቀሙ እንመራለን። የንግድ መረጃዎን ማስገባት እና ማስተዳደር በደንበኛው ኃላፊነት ላይ ይቀራል።' },
+        { step: '04', title: 'በስልክ እና በዋትስአፕ ቀጣይ ድጋፍ', desc: 'ከመጀመሪያ በኋላም በስልክ እና በዋትስአፕ ድጋፍ እንሰጣለን።' },
       ]
     : [
-        { step: '01', title: 'Workspace & Branch Setup', desc: 'Configure branches, tax rules, receipt headers, and staff role permissions.' },
-        { step: '02', title: 'Spreadsheet Data Import', desc: 'Import your existing Excel SKU list, prices, opening stock, and suppliers.' },
-        { step: '03', title: 'Team Training', desc: 'Guided training for cashiers, warehouse staff, and managers in English or Amharic.' },
-        { step: '04', title: 'Go-Live & Ongoing Support', desc: 'Active support via ticket form, phone, WhatsApp, and Telegram.' },
+        { step: '01', title: 'Workspace & Branch Setup', desc: 'We help customers get started with their Mela ERP workspace.' },
+        { step: '02', title: 'User Training', desc: 'Training for cashiers, warehouse staff, managers, and other users.' },
+        { step: '03', title: 'Getting Started', desc: 'We guide customers through available features and workflows. Customers remain responsible for entering and managing their own business data.' },
+        { step: '04', title: 'Ongoing Support', desc: 'Ongoing support by phone and WhatsApp.' },
       ]
 
   return (
@@ -54,7 +53,7 @@ export function SupportPageView({ locale }: { locale: Locale }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isAm ? 'ምሳሌ፡ ኦፍላይን፣ ቅርንጫፍ፣ ኤክሴል፣ ክፍያ...' : 'Search: offline POS, branch, Excel import, billing...'}
+              placeholder={isAm ? 'ምሳሌ፡ ቅርንጫፍ፣ ኤክሴል፣ ክፍያ...' : 'Search: branch, Excel, billing...'}
               className="h-12 w-full rounded-full border border-input bg-card pl-11 pr-5 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary"
             />
           </div>
@@ -69,7 +68,7 @@ export function SupportPageView({ locale }: { locale: Locale }) {
           </h2>
           {filtered.length === 0 ? (
             <p className="mt-6 rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground">
-              {isAm ? 'ምንም ውጤት አልተገኘም። እባክዎ ሌላ ቃል ይሞክሩ ወይም የድጋፍ ጥያቄ ይላኩ።' : 'No matching guides found. Try another keyword or submit a support ticket below.'}
+              {isAm ? 'ምንም ውጤት አልተገኘም። እባክዎ ሌላ ቃል ይሞክሩ።' : 'No matching guides found. Try another keyword.'}
             </p>
           ) : (
             <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -105,24 +104,7 @@ export function SupportPageView({ locale }: { locale: Locale }) {
             ))}
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-3xl border border-border bg-card p-7">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                <Clock className="size-4" aria-hidden="true" />
-                {isAm ? 'የድጋፍ ጥያቄዎች' : 'Support Requests'}
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {isAm
-                  ? 'የምላሽ ጊዜ እና የድጋፍ ወሰን በየስምምነቱ ይለያያሉ። የድጋፍ ጥያቄ ያቅርቡ ወይም የተጻፈ የአገልግሎት ውልን ይመልከቱ።'
-                  : 'Response times and support scope vary by agreement. Submit a support request or check your written service terms for commitments.'}
-              </p>
-              {(locale === 'am' ? CONTACT.officeHoursAm : CONTACT.officeHoursEn) && (
-                <p className="mt-3 text-sm font-semibold text-foreground">
-                  {locale === 'am' ? CONTACT.officeHoursAm : CONTACT.officeHoursEn}
-                </p>
-              )}
-            </div>
-
+          <div className="mt-12">
             <div className="flex flex-col justify-between rounded-3xl border border-primary/20 bg-card p-7">
               <div>
                 <h3 className="font-display text-xl font-bold text-foreground">
@@ -130,38 +112,23 @@ export function SupportPageView({ locale }: { locale: Locale }) {
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {isAm
-                    ? 'የድጋፍ ትኬት ይላኩ ወይም በዋትስአፕ እና ቴሌግራም በቀጥታ ያግኙን።'
-                    : 'Open a support ticket on our contact page or message our Addis Ababa support desk.'}
+                    ? 'በስልክ ወይም በዋትስአፕ ያግኙን።'
+                    : 'Reach us by phone or WhatsApp.'}
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href={`${localePath(locale, '/contact')}?intent=support&service=mela`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
-                >
-                  {isAm ? 'የድጋፍ ጥያቄ ላክ' : 'Submit support ticket'}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                <a href={CONTACT.phoneHref} className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground">
+                  {CONTACT.phone}
+                </a>
                 <a
                   href={CONTACT.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#146c3a] px-5 text-sm font-semibold text-white hover:bg-[#10582f]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-black hover:bg-gold/90"
                 >
                   <MessageCircle className="size-4" aria-hidden="true" />
                   WhatsApp
                 </a>
-                {CONTACT.telegramHref && (
-                  <a
-                    href={CONTACT.telegramHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#136696] px-5 text-sm font-semibold text-white hover:bg-[#0f537a]"
-                  >
-                    <Send className="size-4" aria-hidden="true" />
-                    Telegram
-                  </a>
-                )}
               </div>
             </div>
           </div>

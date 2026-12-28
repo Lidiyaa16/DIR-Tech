@@ -7,7 +7,6 @@ export type PricingTier = {
   price: Record<Locale, string>
   limits: Record<Locale, string[]>
   features: Record<Locale, string[]>
-  cta: Record<Locale, string>
 }
 
 export const PRICING_TIERS: PricingTier[] = [
@@ -18,7 +17,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 20,000', am: 'ብር 20,000' },
     limits: { en: ['1 location', '5 users', '200 products'], am: ['1 ቅርንጫፍ', '5 ተጠቃሚዎች', '200 ምርቶች'] },
     features: { en: ['Unlimited invoices'], am: ['ያልተገደበ ደረሰኞች'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'basic',
@@ -27,7 +25,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 40,000', am: 'ብር 40,000' },
     limits: { en: ['3 locations', '10 users', '500 products'], am: ['3 ቅርንጫፎች', '10 ተጠቃሚዎች', '500 ምርቶች'] },
     features: { en: ['Unlimited invoices', 'Product catalogue'], am: ['ያልተገደበ ደረሰኞች', 'የምርት ካታሎግ'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'standard',
@@ -36,7 +33,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 60,000', am: 'ብር 60,000' },
     limits: { en: ['7 locations', '20 users', '700 products'], am: ['7 ቅርንጫፎች', '20 ተጠቃሚዎች', '700 ምርቶች'] },
     features: { en: ['Unlimited invoices', 'Product catalogue'], am: ['ያልተገደበ ደረሰኞች', 'የምርት ካታሎግ'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'business',
@@ -45,7 +41,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 100,000', am: 'ብር 100,000' },
     limits: { en: ['15 locations', '50 users', 'Unlimited products'], am: ['15 ቅርንጫፎች', '50 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
     features: { en: ['Unlimited invoices', 'CRM', 'Manufacturing', 'Product catalogue'], am: ['ያልተገደበ ደረሰኞች', 'CRM', 'ማምረት', 'የምርት ካታሎግ'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'guesthouse',
@@ -54,7 +49,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 25,000', am: 'ብር 25,000' },
     limits: { en: ['1 location', '5 users', '100 products'], am: ['1 ቅርንጫፍ', '5 ተጠቃሚዎች', '100 ምርቶች'] },
     features: { en: ['Unlimited invoices', 'HMS module'], am: ['ያልተገደበ ደረሰኞች', 'የHMS ሞጁል'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'manufacturing',
@@ -63,7 +57,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 75,000', am: 'ብር 75,000' },
     limits: { en: ['2 locations', '20 users', 'Unlimited products'], am: ['2 ቅርንጫፎች', '20 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
     features: { en: ['Unlimited invoices', 'CRM', 'Manufacturing'], am: ['ያልተገደበ ደረሰኞች', 'CRM', 'ማምረት'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'medical',
@@ -72,7 +65,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 50,000', am: 'ብር 50,000' },
     limits: { en: ['2 locations', '20 users', 'Unlimited products'], am: ['2 ቅርንጫፎች', '20 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
     features: { en: ['Unlimited invoices'], am: ['ያልተገደበ ደረሰኞች'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'hotel-plus',
@@ -81,7 +73,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 100,000', am: 'ብር 100,000' },
     limits: { en: ['10 locations', '50 users', 'Unlimited products'], am: ['10 ቅርንጫፎች', '50 ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
     features: { en: ['Unlimited invoices', 'CRM', 'HMS'], am: ['ያልተገደበ ደረሰኞች', 'CRM', 'HMS'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
   {
     id: 'premium',
@@ -90,7 +81,6 @@ export const PRICING_TIERS: PricingTier[] = [
     price: { en: 'Br 200,000', am: 'ብር 200,000' },
     limits: { en: ['Unlimited locations', 'Unlimited users', 'Unlimited products'], am: ['ያልተገደቡ ቅርንጫፎች', 'ያልተገደቡ ተጠቃሚዎች', 'ያልተገደቡ ምርቶች'] },
     features: { en: ['Unlimited invoices', 'CRM'], am: ['ያልተገደበ ደረሰኞች', 'CRM'] },
-    cta: { en: 'Pay & Subscribe', am: 'ይክፈሉ እና ይመዝገቡ' },
   },
 ]
 
